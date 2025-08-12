@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validate Binary Search Tree - BST Validation | DSA Problem Bank</title>
+    <meta name="description" content="Master BST validation with multiple approaches. Learn inorder traversal, boundary checking, and recursive validation techniques with code in 5 languages.">
+    <meta name="keywords" content="Validate Binary Search Tree, BST validation, tree algorithms, inorder traversal, binary tree validation, coding interview trees">
+    <meta property="og:title" content="Validate Binary Search Tree - BST Validation">
+    <meta property="og:description" content="Complete BST validation solution with multiple approaches">
+    <meta property="og:type" content="article">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../categories/binary-search-tree.html">BST</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Home</a> > <a href="../categories/binary-search-tree.html">BST</a> > <span>Validate BST</span>
+        </div>
+    </div>
+
+    <main class="problem-content">
+        <article>
+            <header>
+                <h1>Validate Binary Search Tree</h1>
+            </header>
+
+            <section class="problem-statement">
+                <h2>Problem Statement</h2>
+                <p>Given the root of a binary tree, determine if it is a valid binary search tree (BST).</p>
+                <p>A valid BST is defined as follows:</p>
+                <ul>
+                    <li>The left subtree of a node contains only nodes with keys less than the node's key.</li>
+                    <li>The right subtree of a node contains only nodes with keys greater than the node's key.</li>
+                    <li>Both the left and right subtrees must also be binary search trees.</li>
+                </ul>
+                
+                <h3>Example</h3>
+                <pre><code>Input: root = [2,1,3]
+    2
+   / \
+  1   3
+Output: true
+
+Input: root = [5,1,4,null,null,3,6]
+    5
+   / \
+  1   4
+     / \
+    3   6
+Output: false
+Explanation: The root node's value is 5 but its right child's value is 4.</code></pre>
+            </section>
+
+            <section class="approach">
+                <h2>Approach 1: Inorder Traversal (Good)</h2>
+                <p>Perform inorder traversal and check if the resulting sequence is sorted in ascending order.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('inorder-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('inorder-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('inorder-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('inorder-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('inorder-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="inorder-cpp">
+                        <pre><code>// Definition for a binary tree node
+struct TreeNode {
+    int val;
+    TreeNode *left;
+    TreeNode *right;
+    TreeNode() : val(0), left(nullptr), right(nullptr) {}
+    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+};
+
+bool isValidBST(TreeNode* root) {
+    vector&lt;int&gt; values;
+    inorder(root, values);
+    
+    // Check if inorder sequence is strictly increasing
+    for (int i = 1; i &lt; values.size(); i++) {
+        if (values[i] &lt;= values[i-1]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+void inorder(TreeNode* node, vector&lt;int&gt;&amp; values) {
+    if (!node) return;
+    
+    inorder(node-&gt;left, values);
+    values.push_back(node-&gt;val);
+    inorder(node-&gt;right, values);
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="inorder-java">
+                        <pre><code>// Definition for a binary tree node
+class TreeNode {
+    int val;
+    TreeNode left;
+    TreeNode right;
+    TreeNode() {}
+    TreeNode(int val) { this.val = val; }
+    TreeNode(int val, TreeNode left, TreeNode right) {
+        this.val = val;
+        this.left = left;
+        this.right = right;
+    }
+}
+
+public boolean isValidBST(TreeNode root) {
+    List&lt;Integer&gt; values = new ArrayList&lt;&gt;();
+    inorder(root, values);
+    
+    // Check if inorder sequence is strictly increasing
+    for (int i = 1; i &lt; values.size(); i++) {
+        if (values.get(i) &lt;= values.get(i-1)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+private void inorder(TreeNode node, List&lt;Integer&gt; values) {
+    if (node == null) return;
+    
+    inorder(node.left, values);
+    values.add(node.val);
+    inorder(node.right, values);
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="inorder-python">
+                        <pre><code># Definition for a binary tree node
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def is_valid_bst(root):
+    values = []
+    inorder(root, values)
+    
+    # Check if inorder sequence is strictly increasing
+    for i in range(1, len(values)):
+        if values[i] &lt;= values[i-1]:
+            return False
+    return True
+
+def inorder(node, values):
+    if not node:
+        return
+    
+    inorder(node.left, values)
+    values.append(node.val)
+    inorder(node.right, values)</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="inorder-golang">
+                        <pre><code>// Definition for a binary tree node
+type TreeNode struct {
+    Val   int
+    Left  *TreeNode
+    Right *TreeNode
+}
+
+func isValidBST(root *TreeNode) bool {
+    var values []int
+    inorder(root, &amp;values)
+    
+    // Check if inorder sequence is strictly increasing
+    for i := 1; i &lt; len(values); i++ {
+        if values[i] &lt;= values[i-1] {
+            return false
+        }
+    }
+    return true
+}
+
+func inorder(node *TreeNode, values *[]int) {
+    if node == nil {
+        return
+    }
+    
+    inorder(node.Left, values)
+    *values = append(*values, node.Val)
+    inorder(node.Right, values)
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="inorder-javascript">
+                        <pre><code>// Definition for a binary tree node
+function TreeNode(val, left, right) {
+    this.val = (val===undefined ? 0 : val)
+    this.left = (left===undefined ? null : left)
+    this.right = (right===undefined ? null : right)
+}
+
+function isValidBST(root) {
+    const values = [];
+    inorder(root, values);
+    
+    // Check if inorder sequence is strictly increasing
+    for (let i = 1; i &lt; values.length; i++) {
+        if (values[i] &lt;= values[i-1]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+function inorder(node, values) {
+    if (!node) return;
+    
+    inorder(node.left, values);
+    values.push(node.val);
+    inorder(node.right, values);
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="approach">
+                <h2>Approach 2: Recursive Validation with Bounds (Best)</h2>
+                <p>Recursively validate each node by maintaining valid value bounds. Each node must be within its allowed range.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('bounds-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('bounds-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('bounds-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('bounds-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('bounds-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="bounds-cpp">
+                        <pre><code>bool isValidBST(TreeNode* root) {
+    return validate(root, LONG_MIN, LONG_MAX);
+}
+
+bool validate(TreeNode* node, long minVal, long maxVal) {
+    if (!node) return true;
+    
+    // Check if current node violates BST property
+    if (node-&gt;val &lt;= minVal || node-&gt;val &gt;= maxVal) {
+        return false;
+    }
+    
+    // Recursively validate left and right subtrees with updated bounds
+    return validate(node-&gt;left, minVal, node-&gt;val) &amp;&amp;
+           validate(node-&gt;right, node-&gt;val, maxVal);
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="bounds-java">
+                        <pre><code>public boolean isValidBST(TreeNode root) {
+    return validate(root, Long.MIN_VALUE, Long.MAX_VALUE);
+}
+
+private boolean validate(TreeNode node, long minVal, long maxVal) {
+    if (node == null) return true;
+    
+    // Check if current node violates BST property
+    if (node.val &lt;= minVal || node.val &gt;= maxVal) {
+        return false;
+    }
+    
+    // Recursively validate left and right subtrees with updated bounds
+    return validate(node.left, minVal, node.val) &amp;&amp;
+           validate(node.right, node.val, maxVal);
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="bounds-python">
+                        <pre><code>def is_valid_bst(root):
+    return validate(root, float('-inf'), float('inf'))
+
+def validate(node, min_val, max_val):
+    if not node:
+        return True
+    
+    # Check if current node violates BST property
+    if node.val &lt;= min_val or node.val &gt;= max_val:
+        return False
+    
+    # Recursively validate left and right subtrees with updated bounds
+    return (validate(node.left, min_val, node.val) and
+            validate(node.right, node.val, max_val))</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="bounds-golang">
+                        <pre><code>import "math"
+
+func isValidBST(root *TreeNode) bool {
+    return validate(root, math.MinInt64, math.MaxInt64)
+}
+
+func validate(node *TreeNode, minVal, maxVal int64) bool {
+    if node == nil {
+        return true
+    }
+    
+    val := int64(node.Val)
+    
+    // Check if current node violates BST property
+    if val &lt;= minVal || val &gt;= maxVal {
+        return false
+    }
+    
+    // Recursively validate left and right subtrees with updated bounds
+    return validate(node.Left, minVal, val) &amp;&amp;
+           validate(node.Right, val, maxVal)
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="bounds-javascript">
+                        <pre><code>function isValidBST(root) {
+    return validate(root, -Infinity, Infinity);
+}
+
+function validate(node, minVal, maxVal) {
+    if (!node) return true;
+    
+    // Check if current node violates BST property
+    if (node.val &lt;= minVal || node.val &gt;= maxVal) {
+        return false;
+    }
+    
+    // Recursively validate left and right subtrees with updated bounds
+    return validate(node.left, minVal, node.val) &amp;&amp;
+           validate(node.right, node.val, maxVal);
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>Algorithm Explanation</h3>
+                <ol>
+                    <li><strong>Initialize bounds:</strong> Start with the root having bounds from negative infinity to positive infinity.</li>
+                    <li><strong>Check current node:</strong> Verify that the current node's value is strictly within the allowed bounds.</li>
+                    <li><strong>Update bounds for children:</strong> For left child, update max bound to current value. For right child, update min bound to current value.</li>
+                    <li><strong>Recursive validation:</strong> Recursively validate both subtrees with their respective updated bounds.</li>
+                    <li><strong>Base case:</strong> Null nodes are considered valid BST subtrees.</li>
+                </ol>
+            </section>
+
+            <section class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <table class="complexity-table">
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th>Time Complexity</th>
+                            <th>Space Complexity</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Inorder Traversal</td>
+                            <td>O(n)</td>
+                            <td>O(n)</td>
+                            <td>Store all values, then check sequence</td>
+                        </tr>
+                        <tr>
+                            <td>Recursive Bounds</td>
+                            <td>O(n)</td>
+                            <td>O(h)</td>
+                            <td>Only recursion stack, h = height of tree</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Why is the bounds approach better than inorder traversal?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        The bounds approach is more space-efficient, using O(h) space instead of O(n). It also can terminate early if an invalid node is found, without needing to traverse the entire tree.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What about duplicate values in the BST?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        By definition, a valid BST should not contain duplicate values. Our solution uses strict inequalities (&lt; and &gt;) to ensure duplicates make the tree invalid. Some BST definitions allow duplicates with specific rules (e.g., duplicates go left), but this problem requires strict ordering.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can we validate iteratively instead of recursively?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! We can use a stack to simulate the recursive calls, storing each node along with its valid bounds. This converts the recursive solution to an iterative one with the same time and space complexity.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do we handle integer overflow in bounds checking?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        We use long/int64 data types for bounds to avoid overflow when node values are at integer limits. In languages like Python with arbitrary precision integers, this isn't a concern.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What's the difference between this and just checking parent-child relationships?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Simply checking that left child &lt; parent &lt; right child is insufficient. A node must be valid against ALL ancestors in its path, not just its immediate parent. For example, in a BST rooted at 10, a left grandchild with value 12 would violate the BST property even if its immediate parent is 8.
+                    </div>
+                </div>
+            </section>
+
+            <section class="related-problems">
+                <h3>Related Problems</h3>
+                <ul>
+                    <li><a href="../problems/lowest-common-ancestor-bst.html">Lowest Common Ancestor in BST</a> - Another BST property problem</li>
+                    <li>Convert Sorted Array to BST (Coming Soon)</li>
+                    <li>Kth Smallest Element in BST (Coming Soon)</li>
+                    <li>Recover Binary Search Tree (Coming Soon)</li>
+                    <li>Binary Tree Inorder Traversal (Coming Soon)</li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

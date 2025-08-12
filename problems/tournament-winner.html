@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournament Winner Algorithm - Hash Table Score Tracking Round Robin | Coding Interview</title>
+    <meta name="description" content="Master Tournament Winner algorithm with optimal hash table score tracking. Process round-robin competition results efficiently in O(n) time. Complete coding interview solution with examples.">
+    <meta name="keywords" content="tournament winner, tournament winner algorithm solution, track competition scores hash table, find tournament winner efficiently, round robin tournament algorithm, hash table score tracking, competition results processing, array processing tournament, coding interview tournament, winner determination algorithm">
+    <meta property="og:title" content="Tournament Winner - Hash Table Tracking">
+    <meta property="og:description" content="Complete tournament winner solution with optimal hash table approach">
+    <meta property="og:type" content="article">
+    <meta name="author" content="DSA Problem Bank">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://codequest.space/problems/tournament-winner.html">
+    <meta property="og:url" content="https://codequest.space/problems/tournament-winner.html">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../categories/arrays.html">Arrays</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Home</a> > <a href="../categories/arrays.html">Arrays</a> > <span>Tournament Winner</span>
+        </div>
+    </div>
+
+    <main class="problem-content">
+        <article>
+            <header>
+                <h1>Tournament Winner</h1>
+            </header>
+
+            <section class="problem-statement">
+                <h2>Problem Statement</h2>
+                <p>There's an algorithms tournament taking place in which teams of programmers compete against each other to solve algorithmic problems as fast as possible. Teams compete in a round-robin style tournament, where each team faces off against all other teams. Only two teams compete against each other at a time, and for each competition, one team is designated the home team, while the other team is designated the away team. In each competition there's always one winner and one loser; there are no ties.</p>
+                <p>The winner of each competition receives 3 points, and the loser receives 0 points. The winner of the tournament is the team that receives the most amount of points.</p>
+                <p>Given an array of pairs representing the teams that have competed against each other and an array containing the results of each competition, write a function that returns the winner of the tournament. The input arrays are named <code>competitions</code> and <code>results</code>, respectively.</p>
+                
+                <h3>Input Format</h3>
+                <ul>
+                    <li><code>competitions</code>: Array of pairs [homeTeam, awayTeam]</li>
+                    <li><code>results</code>: Array where 1 means home team won, 0 means away team won</li>
+                </ul>
+                
+                <h3>Example</h3>
+                <pre><code>Input:
+competitions = [
+  ["HTML", "C#"],
+  ["C#", "Python"],
+  ["Python", "HTML"]
+]
+results = [0, 0, 1]
+
+Output: "Python"
+
+Explanation:
+- Competition 0: HTML vs C#, result = 0 (C# wins) → C# gets 3 points
+- Competition 1: C# vs Python, result = 0 (Python wins) → Python gets 3 points  
+- Competition 2: Python vs HTML, result = 1 (Python wins) → Python gets 3 more points
+- Final scores: C# = 3, Python = 6, HTML = 0
+- Winner: Python</code></pre>
+            </section>
+
+            <section class="approach">
+                <h2>Approach: Hash Table Score Tracking</h2>
+                <p>Use a hash table to track each team's score and maintain a reference to the current leader for efficient updates.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('tournament-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('tournament-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('tournament-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('tournament-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('tournament-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="tournament-cpp">
+                        <pre><code>string tournamentWinner(vector&lt;vector&lt;string&gt;&gt; competitions, vector&lt;int&gt; results) {
+    unordered_map&lt;string, int&gt; scores;
+    string bestTeam = "";
+    scores[bestTeam] = 0;  // Initialize with dummy team
+    
+    for (int i = 0; i &lt; competitions.size(); i++) {
+        string homeTeam = competitions[i][0];
+        string awayTeam = competitions[i][1];
+        
+        // Determine winner based on result
+        string winner = (results[i] == 1) ? homeTeam : awayTeam;
+        
+        // Update winner's score
+        if (scores.find(winner) == scores.end()) {
+            scores[winner] = 3;
+        } else {
+            scores[winner] += 3;
+        }
+        
+        // Update best team if current winner has higher score
+        if (scores[winner] &gt; scores[bestTeam]) {
+            bestTeam = winner;
+        }
+    }
+    
+    return bestTeam;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="tournament-java">
+                        <pre><code>public String tournamentWinner(String[][] competitions, int[] results) {
+    Map&lt;String, Integer&gt; scores = new HashMap&lt;&gt;();
+    String bestTeam = "";
+    scores.put(bestTeam, 0);  // Initialize with dummy team
+    
+    for (int i = 0; i &lt; competitions.length; i++) {
+        String homeTeam = competitions[i][0];
+        String awayTeam = competitions[i][1];
+        
+        // Determine winner based on result
+        String winner = (results[i] == 1) ? homeTeam : awayTeam;
+        
+        // Update winner's score
+        scores.put(winner, scores.getOrDefault(winner, 0) + 3);
+        
+        // Update best team if current winner has higher score
+        if (scores.get(winner) &gt; scores.get(bestTeam)) {
+            bestTeam = winner;
+        }
+    }
+    
+    return bestTeam;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="tournament-python">
+                        <pre><code>def tournament_winner(competitions, results):
+    scores = {}
+    # This will hold the current leader for comparison
+    best_team = ""
+    scores[best_team] = 0
+    
+    for i, (home, away) in enumerate(competitions):
+        # Determine winner based on result
+        winner = home if results[i] == 1 else away
+        
+        # Update winner's score
+        if winner not in scores:
+            scores[winner] = 3
+        else:
+            scores[winner] += 3
+        
+        # Update best team if current winner has higher score
+        if scores[winner] &gt; scores[best_team]:
+            best_team = winner
+    
+    return best_team</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="tournament-golang">
+                        <pre><code>func tournamentWinner(competitions [][]string, results []int) string {
+    scores := make(map[string]int)
+    bestTeam := ""
+    scores[bestTeam] = 0  // Initialize with dummy team
+    
+    for i, competition := range competitions {
+        homeTeam := competition[0]
+        awayTeam := competition[1]
+        
+        // Determine winner based on result
+        var winner string
+        if results[i] == 1 {
+            winner = homeTeam
+        } else {
+            winner = awayTeam
+        }
+        
+        // Update winner's score
+        scores[winner] += 3
+        
+        // Update best team if current winner has higher score
+        if scores[winner] &gt; scores[bestTeam] {
+            bestTeam = winner
+        }
+    }
+    
+    return bestTeam
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="tournament-javascript">
+                        <pre><code>function tournamentWinner(competitions, results) {
+    const scores = new Map();
+    let bestTeam = "";
+    scores.set(bestTeam, 0);  // Initialize with dummy team
+    
+    for (let i = 0; i &lt; competitions.length; i++) {
+        const [homeTeam, awayTeam] = competitions[i];
+        
+        // Determine winner based on result
+        const winner = results[i] === 1 ? homeTeam : awayTeam;
+        
+        // Update winner's score
+        const currentScore = scores.get(winner) || 0;
+        scores.set(winner, currentScore + 3);
+        
+        // Update best team if current winner has higher score
+        if (scores.get(winner) &gt; scores.get(bestTeam)) {
+            bestTeam = winner;
+        }
+    }
+    
+    return bestTeam;
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>Algorithm Explanation</h3>
+                <ol>
+                    <li><strong>Initialize tracking:</strong> Create a hash table for scores and set a dummy best team with score 0.</li>
+                    <li><strong>Process each competition:</strong> For each competition, determine the winner based on the result array.</li>
+                    <li><strong>Update scores:</strong> Add 3 points to the winner's total score.</li>
+                    <li><strong>Track leader:</strong> If the current winner's score exceeds the best team's score, update the best team.</li>
+                    <li><strong>Return winner:</strong> After processing all competitions, return the team with the highest score.</li>
+                </ol>
+
+                <h3>Key Optimizations</h3>
+                <ul>
+                    <li><strong>Single pass:</strong> Process results in O(n) time without needing to find the maximum afterwards.</li>
+                    <li><strong>Early leader tracking:</strong> Maintain the current leader instead of searching for it at the end.</li>
+                    <li><strong>Efficient updates:</strong> Hash table provides O(1) score updates and lookups.</li>
+                </ul>
+
+                <h3>Example Walkthrough</h3>
+                <p>For competitions = [["HTML", "C#"], ["C#", "Python"], ["Python", "HTML"]], results = [0, 0, 1]:</p>
+                <pre><code>scores = {"": 0}  // dummy team
+best_team = ""
+
+Competition 0: ["HTML", "C#"], result = 0 (away team wins)
+  winner = "C#"
+  scores["C#"] = 3 → scores = {"": 0, "C#": 3}
+  3 > 0 → best_team = "C#"
+
+Competition 1: ["C#", "Python"], result = 0 (away team wins)
+  winner = "Python" 
+  scores["Python"] = 3 → scores = {"": 0, "C#": 3, "Python": 3}
+  3 > 3? No → best_team stays "C#"
+
+Competition 2: ["Python", "HTML"], result = 1 (home team wins)
+  winner = "Python"
+  scores["Python"] += 3 → scores = {"": 0, "C#": 3, "Python": 6}
+  6 > 3 → best_team = "Python"
+
+Final scores: C# = 3, Python = 6, HTML = 0
+Answer: "Python"</code></pre>
+            </section>
+
+            <section class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <table class="complexity-table">
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th>Time Complexity</th>
+                            <th>Space Complexity</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Hash Table Tracking</td>
+                            <td>O(n)</td>
+                            <td>O(t)</td>
+                            <td>n = competitions, t = unique teams</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><strong>Note:</strong> In most cases, t (number of teams) is much smaller than n (number of competitions), making space usage very reasonable.</p>
+            </section>
+
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Why do we use a dummy best team initially?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        The dummy team with score 0 ensures that any real team with at least one win (3+ points) will become the new leader. It simplifies the logic by avoiding null checks and special cases for the first winner.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What if multiple teams tie for the highest score?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        The problem statement guarantees there will be exactly one winner. However, our algorithm would return the first team encountered that achieved the highest score, maintaining a consistent behavior.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can we solve this without the hash table?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        We could use a list of pairs to store team names and scores, but this would increase time complexity to O(n²) in the worst case due to linear searches for team scores. The hash table approach is optimal.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How would we handle different point systems?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        We could easily modify the algorithm by changing the fixed value of 3 points to a variable or parameter. The core logic of tracking scores and maintaining the leader would remain the same.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What about memory optimization for large tournaments?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        For very large tournaments, we could use more memory-efficient data structures or stream processing if we don't need to store all scores simultaneously. However, for most practical cases, the hash table approach is sufficiently efficient.
+                    </div>
+                </div>
+            </section>
+
+            <section class="related-problems">
+                <h3>Related Problems</h3>
+                <ul>
+                    <li><a href="../problems/two-sum.html">Two Sum</a> - Another hash table application</li>
+                    <li><a href="../problems/valid-anagram.html">Valid Anagram</a> - Character frequency with hash tables</li>
+                    <li>Top K Frequent Elements (Coming Soon) - Frequency counting and ranking</li>
+                    <li>Group Anagrams (Coming Soon) - Hash table for grouping</li>
+                    <li>Majority Element (Coming Soon) - Finding the most frequent element</li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valid Palindrome - Two Pointer Technique | DSA Problem Bank</title>
+    <meta name="description" content="Master Valid Palindrome with two pointer technique. Learn string processing, character validation, and case-insensitive comparison with code in 5 languages.">
+    <meta name="keywords" content="Valid Palindrome, two pointer technique, palindrome check, string algorithms, alphanumeric validation, coding interview strings">
+    <meta property="og:title" content="Valid Palindrome - Two Pointer Technique">
+    <meta property="og:description" content="Complete Valid Palindrome solution with two pointer technique">
+    <meta property="og:type" content="article">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../categories/strings.html">Strings</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Home</a> > <a href="../categories/strings.html">Strings</a> > <span>Valid Palindrome</span>
+        </div>
+    </div>
+
+    <main class="problem-content">
+        <article>
+            <header>
+                <h1>Valid Palindrome - Two Pointer Technique</h1>
+            </header>
+
+            <section class="problem-statement">
+                <h2>Problem Statement</h2>
+                <p>A phrase is a <strong>palindrome</strong> if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.</p>
+                <p>Given a string <code>s</code>, return <code>true</code> if it is a palindrome, or <code>false</code> otherwise.</p>
+                
+                <h3>Examples</h3>
+                <pre><code>Input: s = "A man, a plan, a canal: Panama"
+Output: true
+Explanation: "amanaplanacanalpanama" is a palindrome.
+
+Input: s = "race a car"
+Output: false
+Explanation: "raceacar" is not a palindrome.
+
+Input: s = " "
+Output: true
+Explanation: After removing non-alphanumeric characters, we get an empty string "", which is a palindrome.</code></pre>
+            </section>
+
+            <section class="approach">
+                <h2>Approach 1: Clean String First (Good)</h2>
+                <p>Create a cleaned version of the string with only alphanumeric characters in lowercase, then check if it's a palindrome.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('clean-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('clean-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('clean-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('clean-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('clean-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="clean-cpp">
+                        <pre><code>bool isPalindrome(string s) {
+    string cleaned = "";
+    
+    // Clean the string: keep only alphanumeric and convert to lowercase
+    for (char c : s) {
+        if (isalnum(c)) {
+            cleaned += tolower(c);
+        }
+    }
+    
+    // Check if cleaned string is palindrome
+    int left = 0, right = cleaned.length() - 1;
+    while (left &lt; right) {
+        if (cleaned[left] != cleaned[right]) {
+            return false;
+        }
+        left++;
+        right--;
+    }
+    
+    return true;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="clean-java">
+                        <pre><code>public boolean isPalindrome(String s) {
+    StringBuilder cleaned = new StringBuilder();
+    
+    // Clean the string: keep only alphanumeric and convert to lowercase
+    for (char c : s.toCharArray()) {
+        if (Character.isLetterOrDigit(c)) {
+            cleaned.append(Character.toLowerCase(c));
+        }
+    }
+    
+    // Check if cleaned string is palindrome
+    String cleanStr = cleaned.toString();
+    int left = 0, right = cleanStr.length() - 1;
+    while (left &lt; right) {
+        if (cleanStr.charAt(left) != cleanStr.charAt(right)) {
+            return false;
+        }
+        left++;
+        right--;
+    }
+    
+    return true;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="clean-python">
+                        <pre><code>def is_palindrome(s):
+    # Clean the string: keep only alphanumeric and convert to lowercase
+    cleaned = ''.join(char.lower() for char in s if char.isalnum())
+    
+    # Check if cleaned string is palindrome
+    left, right = 0, len(cleaned) - 1
+    while left &lt; right:
+        if cleaned[left] != cleaned[right]:
+            return False
+        left += 1
+        right -= 1
+    
+    return True</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="clean-golang">
+                        <pre><code>import (
+    "strings"
+    "unicode"
+)
+
+func isPalindrome(s string) bool {
+    var cleaned strings.Builder
+    
+    // Clean the string: keep only alphanumeric and convert to lowercase
+    for _, char := range s {
+        if unicode.IsLetter(char) || unicode.IsDigit(char) {
+            cleaned.WriteRune(unicode.ToLower(char))
+        }
+    }
+    
+    // Check if cleaned string is palindrome
+    cleanStr := cleaned.String()
+    left, right := 0, len(cleanStr)-1
+    
+    for left &lt; right {
+        if cleanStr[left] != cleanStr[right] {
+            return false
+        }
+        left++
+        right--
+    }
+    
+    return true
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="clean-javascript">
+                        <pre><code>function isPalindrome(s) {
+    // Clean the string: keep only alphanumeric and convert to lowercase
+    const cleaned = s.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+    
+    // Check if cleaned string is palindrome
+    let left = 0, right = cleaned.length - 1;
+    while (left &lt; right) {
+        if (cleaned[left] !== cleaned[right]) {
+            return false;
+        }
+        left++;
+        right--;
+    }
+    
+    return true;
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="approach">
+                <h2>Approach 2: Two Pointers with In-Place Validation (Best)</h2>
+                <p>Use two pointers directly on the original string, skipping non-alphanumeric characters and comparing in lowercase without creating a new string.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('pointer-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('pointer-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('pointer-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('pointer-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('pointer-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="pointer-cpp">
+                        <pre><code>bool isPalindrome(string s) {
+    int left = 0, right = s.length() - 1;
+    
+    while (left &lt; right) {
+        // Skip non-alphanumeric characters from left
+        while (left &lt; right &amp;&amp; !isalnum(s[left])) {
+            left++;
+        }
+        
+        // Skip non-alphanumeric characters from right
+        while (left &lt; right &amp;&amp; !isalnum(s[right])) {
+            right--;
+        }
+        
+        // Compare characters (case-insensitive)
+        if (tolower(s[left]) != tolower(s[right])) {
+            return false;
+        }
+        
+        left++;
+        right--;
+    }
+    
+    return true;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="pointer-java">
+                        <pre><code>public boolean isPalindrome(String s) {
+    int left = 0, right = s.length() - 1;
+    
+    while (left &lt; right) {
+        // Skip non-alphanumeric characters from left
+        while (left &lt; right &amp;&amp; !Character.isLetterOrDigit(s.charAt(left))) {
+            left++;
+        }
+        
+        // Skip non-alphanumeric characters from right
+        while (left &lt; right &amp;&amp; !Character.isLetterOrDigit(s.charAt(right))) {
+            right--;
+        }
+        
+        // Compare characters (case-insensitive)
+        if (Character.toLowerCase(s.charAt(left)) != 
+            Character.toLowerCase(s.charAt(right))) {
+            return false;
+        }
+        
+        left++;
+        right--;
+    }
+    
+    return true;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="pointer-python">
+                        <pre><code>def is_palindrome(s):
+    left, right = 0, len(s) - 1
+    
+    while left &lt; right:
+        # Skip non-alphanumeric characters from left
+        while left &lt; right and not s[left].isalnum():
+            left += 1
+        
+        # Skip non-alphanumeric characters from right
+        while left &lt; right and not s[right].isalnum():
+            right -= 1
+        
+        # Compare characters (case-insensitive)
+        if s[left].lower() != s[right].lower():
+            return False
+        
+        left += 1
+        right -= 1
+    
+    return True</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="pointer-golang">
+                        <pre><code>import "unicode"
+
+func isPalindrome(s string) bool {
+    runes := []rune(s)
+    left, right := 0, len(runes)-1
+    
+    for left &lt; right {
+        // Skip non-alphanumeric characters from left
+        for left &lt; right &amp;&amp; !unicode.IsLetter(runes[left]) &amp;&amp; !unicode.IsDigit(runes[left]) {
+            left++
+        }
+        
+        // Skip non-alphanumeric characters from right
+        for left &lt; right &amp;&amp; !unicode.IsLetter(runes[right]) &amp;&amp; !unicode.IsDigit(runes[right]) {
+            right--
+        }
+        
+        // Compare characters (case-insensitive)
+        if unicode.ToLower(runes[left]) != unicode.ToLower(runes[right]) {
+            return false
+        }
+        
+        left++
+        right--
+    }
+    
+    return true
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="pointer-javascript">
+                        <pre><code>function isPalindrome(s) {
+    let left = 0, right = s.length - 1;
+    
+    while (left &lt; right) {
+        // Skip non-alphanumeric characters from left
+        while (left &lt; right &amp;&amp; !isAlphaNumeric(s[left])) {
+            left++;
+        }
+        
+        // Skip non-alphanumeric characters from right
+        while (left &lt; right &amp;&amp; !isAlphaNumeric(s[right])) {
+            right--;
+        }
+        
+        // Compare characters (case-insensitive)
+        if (s[left].toLowerCase() !== s[right].toLowerCase()) {
+            return false;
+        }
+        
+        left++;
+        right--;
+    }
+    
+    return true;
+}
+
+function isAlphaNumeric(char) {
+    return /^[a-zA-Z0-9]$/.test(char);
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>Algorithm Explanation</h3>
+                <ol>
+                    <li><strong>Initialize pointers:</strong> Set left pointer at start and right pointer at end of string.</li>
+                    <li><strong>Skip invalid characters:</strong> Move left pointer forward and right pointer backward until both point to alphanumeric characters.</li>
+                    <li><strong>Compare characters:</strong> Convert both characters to lowercase and compare. If different, return false.</li>
+                    <li><strong>Move pointers:</strong> Increment left and decrement right pointers.</li>
+                    <li><strong>Continue until pointers meet:</strong> When left >= right, we've checked all character pairs.</li>
+                </ol>
+            </section>
+
+            <section class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <table class="complexity-table">
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th>Time Complexity</th>
+                            <th>Space Complexity</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Clean String First</td>
+                            <td>O(n)</td>
+                            <td>O(n)</td>
+                            <td>Create cleaned string, then check palindrome</td>
+                        </tr>
+                        <tr>
+                            <td>Two Pointers In-Place</td>
+                            <td>O(n)</td>
+                            <td>O(1)</td>
+                            <td>No extra space, direct comparison</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Why is the two-pointer approach better?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        The two-pointer approach is more space-efficient because it doesn't create a new string. It processes the original string directly, using only O(1) extra space compared to O(n) for the cleaning approach.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What characters are considered alphanumeric?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Alphanumeric characters include all letters (a-z, A-Z) and all digits (0-9). Spaces, punctuation, and special characters like commas, colons, and hyphens are not alphanumeric and should be ignored.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do we handle empty strings or strings with no alphanumeric characters?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        An empty string or a string with no alphanumeric characters is considered a palindrome by definition. Our algorithm handles this correctly because the while loop condition (left < right) will never be true, and we return true.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What about Unicode characters?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        The problem specifically mentions "letters and numbers" as alphanumeric. Different programming languages handle Unicode differently. For this problem, we typically consider only ASCII alphanumeric characters (a-z, A-Z, 0-9).
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can this technique be used for other palindrome problems?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! The two-pointer technique is a fundamental approach for many palindrome problems, including checking palindromes in arrays, finding the longest palindromic substring, and validating palindromic linked lists.
+                    </div>
+                </div>
+            </section>
+
+            <section class="related-problems">
+                <h3>Related Problems</h3>
+                <ul>
+                    <li><a href="../problems/valid-anagram.html">Valid Anagram</a> - Another string validation problem</li>
+                    <li>Longest Palindromic Substring (Coming Soon)</li>
+                    <li>Palindromic Substrings (Coming Soon)</li>
+                    <li>Valid Palindrome II (Coming Soon) - Allow one character deletion</li>
+                    <li>Palindrome Linked List (Coming Soon) - Two-pointer technique on linked lists</li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

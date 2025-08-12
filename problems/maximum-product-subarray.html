@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maximum Product Subarray - Kadane's Variation | DSA Problem Bank</title>
+    <meta name="description" content="Master Maximum Product Subarray with dynamic programming. Learn to handle negative numbers and zeros in Kadane's Algorithm variation with code in 5 languages.">
+    <meta name="keywords" content="Maximum Product Subarray, Kadane's Algorithm variation, dynamic programming, product optimization, negative numbers, coding interview">
+    <meta property="og:title" content="Maximum Product Subarray - Kadane's Variation">
+    <meta property="og:description" content="Complete Maximum Product Subarray solution handling negatives and zeros">
+    <meta property="og:type" content="article">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../categories/kadanes-algorithm.html">Kadane's</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Home</a> > <a href="../categories/kadanes-algorithm.html">Kadane's Algorithm</a> > <span>Maximum Product Subarray</span>
+        </div>
+    </div>
+
+    <main class="problem-content">
+        <article>
+            <header>
+                <h1>Maximum Product Subarray</h1>
+            </header>
+
+            <section class="problem-statement">
+                <h2>Problem Statement</h2>
+                <p>Given an integer array <code>nums</code>, find a contiguous non-empty subarray within the array that has the largest product, and return the product.</p>
+                <p>The test cases are generated so that the answer will fit in a 32-bit integer.</p>
+                <p>A subarray is a contiguous part of an array.</p>
+                
+                <h3>Examples</h3>
+                <pre><code>Input: nums = [2,3,-2,4]
+Output: 6
+Explanation: [2,3] has the largest product = 6.
+
+Input: nums = [-2,0,-1]
+Output: 0
+Explanation: The result cannot be 2, because [-2,-1] is not a subarray.
+
+Input: nums = [-2,3,-4]
+Output: 24
+Explanation: [-2,3,-4] has the largest product = 24.</code></pre>
+            </section>
+
+            <section class="approach">
+                <h2>Approach 1: Brute Force (Good)</h2>
+                <p>Check all possible subarrays and calculate their products to find the maximum.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('brute-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('brute-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('brute-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('brute-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('brute-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="brute-cpp">
+                        <pre><code>int maxProduct(vector&lt;int&gt;&amp; nums) {
+    int maxProd = INT_MIN;
+    int n = nums.size();
+    
+    // Try all possible subarrays
+    for (int i = 0; i &lt; n; i++) {
+        int currentProd = 1;
+        for (int j = i; j &lt; n; j++) {
+            currentProd *= nums[j];
+            maxProd = max(maxProd, currentProd);
+        }
+    }
+    
+    return maxProd;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="brute-java">
+                        <pre><code>public int maxProduct(int[] nums) {
+    int maxProd = Integer.MIN_VALUE;
+    int n = nums.length;
+    
+    // Try all possible subarrays
+    for (int i = 0; i &lt; n; i++) {
+        int currentProd = 1;
+        for (int j = i; j &lt; n; j++) {
+            currentProd *= nums[j];
+            maxProd = Math.max(maxProd, currentProd);
+        }
+    }
+    
+    return maxProd;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="brute-python">
+                        <pre><code>def max_product(nums):
+    max_prod = float('-inf')
+    n = len(nums)
+    
+    # Try all possible subarrays
+    for i in range(n):
+        current_prod = 1
+        for j in range(i, n):
+            current_prod *= nums[j]
+            max_prod = max(max_prod, current_prod)
+    
+    return max_prod</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="brute-golang">
+                        <pre><code>import "math"
+
+func maxProduct(nums []int) int {
+    maxProd := math.MinInt32
+    n := len(nums)
+    
+    // Try all possible subarrays
+    for i := 0; i &lt; n; i++ {
+        currentProd := 1
+        for j := i; j &lt; n; j++ {
+            currentProd *= nums[j]
+            if currentProd &gt; maxProd {
+                maxProd = currentProd
+            }
+        }
+    }
+    
+    return maxProd
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="brute-javascript">
+                        <pre><code>function maxProduct(nums) {
+    let maxProd = -Infinity;
+    const n = nums.length;
+    
+    // Try all possible subarrays
+    for (let i = 0; i &lt; n; i++) {
+        let currentProd = 1;
+        for (let j = i; j &lt; n; j++) {
+            currentProd *= nums[j];
+            maxProd = Math.max(maxProd, currentProd);
+        }
+    }
+    
+    return maxProd;
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="approach">
+                <h2>Approach 2: Dynamic Programming - Track Min and Max (Best)</h2>
+                <p>Unlike sum, products can flip between large positive and negative values. Track both maximum and minimum products ending at each position.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('dp-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('dp-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('dp-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('dp-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('dp-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="dp-cpp">
+                        <pre><code>int maxProduct(vector&lt;int&gt;&amp; nums) {
+    int result = nums[0];
+    int maxProd = nums[0];  // Maximum product ending at current position
+    int minProd = nums[0];  // Minimum product ending at current position
+    
+    for (int i = 1; i &lt; nums.size(); i++) {
+        // If current number is negative, swap max and min
+        if (nums[i] &lt; 0) {
+            swap(maxProd, minProd);
+        }
+        
+        // Update max and min products ending at current position
+        maxProd = max(nums[i], maxProd * nums[i]);
+        minProd = min(nums[i], minProd * nums[i]);
+        
+        // Update global result
+        result = max(result, maxProd);
+    }
+    
+    return result;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="dp-java">
+                        <pre><code>public int maxProduct(int[] nums) {
+    int result = nums[0];
+    int maxProd = nums[0];  // Maximum product ending at current position
+    int minProd = nums[0];  // Minimum product ending at current position
+    
+    for (int i = 1; i &lt; nums.length; i++) {
+        // If current number is negative, swap max and min
+        if (nums[i] &lt; 0) {
+            int temp = maxProd;
+            maxProd = minProd;
+            minProd = temp;
+        }
+        
+        // Update max and min products ending at current position
+        maxProd = Math.max(nums[i], maxProd * nums[i]);
+        minProd = Math.min(nums[i], minProd * nums[i]);
+        
+        // Update global result
+        result = Math.max(result, maxProd);
+    }
+    
+    return result;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="dp-python">
+                        <pre><code>def max_product(nums):
+    result = nums[0]
+    max_prod = nums[0]  # Maximum product ending at current position
+    min_prod = nums[0]  # Minimum product ending at current position
+    
+    for i in range(1, len(nums)):
+        # If current number is negative, swap max and min
+        if nums[i] &lt; 0:
+            max_prod, min_prod = min_prod, max_prod
+        
+        # Update max and min products ending at current position
+        max_prod = max(nums[i], max_prod * nums[i])
+        min_prod = min(nums[i], min_prod * nums[i])
+        
+        # Update global result
+        result = max(result, max_prod)
+    
+    return result</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="dp-golang">
+                        <pre><code>func maxProduct(nums []int) int {
+    result := nums[0]
+    maxProd := nums[0]  // Maximum product ending at current position
+    minProd := nums[0]  // Minimum product ending at current position
+    
+    for i := 1; i &lt; len(nums); i++ {
+        // If current number is negative, swap max and min
+        if nums[i] &lt; 0 {
+            maxProd, minProd = minProd, maxProd
+        }
+        
+        // Update max and min products ending at current position
+        if nums[i] &gt; maxProd * nums[i] {
+            maxProd = nums[i]
+        } else {
+            maxProd = maxProd * nums[i]
+        }
+        
+        if nums[i] &lt; minProd * nums[i] {
+            minProd = nums[i]
+        } else {
+            minProd = minProd * nums[i]
+        }
+        
+        // Update global result
+        if maxProd &gt; result {
+            result = maxProd
+        }
+    }
+    
+    return result
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="dp-javascript">
+                        <pre><code>function maxProduct(nums) {
+    let result = nums[0];
+    let maxProd = nums[0];  // Maximum product ending at current position
+    let minProd = nums[0];  // Minimum product ending at current position
+    
+    for (let i = 1; i &lt; nums.length; i++) {
+        // If current number is negative, swap max and min
+        if (nums[i] &lt; 0) {
+            [maxProd, minProd] = [minProd, maxProd];
+        }
+        
+        // Update max and min products ending at current position
+        maxProd = Math.max(nums[i], maxProd * nums[i]);
+        minProd = Math.min(nums[i], minProd * nums[i]);
+        
+        // Update global result
+        result = Math.max(result, maxProd);
+    }
+    
+    return result;
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>Algorithm Explanation</h3>
+                <ol>
+                    <li><strong>Track Both Extremes:</strong> Unlike sum problems, we need both maximum and minimum products because negatives can flip the values.</li>
+                    <li><strong>Handle Negative Numbers:</strong> When we encounter a negative number, the previous maximum becomes minimum and vice versa.</li>
+                    <li><strong>Local Decision:</strong> At each position, decide whether to:
+                        <ul>
+                            <li>Start fresh with just the current number</li>
+                            <li>Extend the previous subarray by multiplying</li>
+                        </ul>
+                    </li>
+                    <li><strong>Zero Handling:</strong> Zeros naturally reset both max and min products to zero, acting as natural breakpoints.</li>
+                    <li><strong>Global Tracking:</strong> Keep track of the best maximum product seen so far.</li>
+                </ol>
+
+                <h3>Why Track Minimum Product?</h3>
+                <p>Consider array [-2, 3, -4]. When we reach -4:</p>
+                <ul>
+                    <li>Previous maxProd = 3, minProd = -6</li>
+                    <li>Current element = -4 (negative)</li>
+                    <li>After swap: maxProd = -6, minProd = 3</li>
+                    <li>New maxProd = max(-4, -6 * -4) = max(-4, 24) = 24</li>
+                </ul>
+            </section>
+
+            <section class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <table class="complexity-table">
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th>Time Complexity</th>
+                            <th>Space Complexity</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Brute Force</td>
+                            <td>O(n²)</td>
+                            <td>O(1)</td>
+                            <td>Check all possible subarrays</td>
+                        </tr>
+                        <tr>
+                            <td>Dynamic Programming</td>
+                            <td>O(n)</td>
+                            <td>O(1)</td>
+                            <td>Single pass, track min/max products</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Why do we need to track both maximum and minimum products?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        When we multiply by a negative number, the largest product becomes the smallest and vice versa. By tracking both extremes, we ensure we don't miss the optimal solution when negatives flip the values.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How does this handle zeros in the array?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Zeros naturally reset both maxProd and minProd to zero. This effectively starts a fresh subarray from the next element, which is the correct behavior since any subarray containing zero will have product zero.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What if all numbers are negative?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        If there's an even number of negative numbers, we can include all of them for maximum product. If odd, we should exclude either the first or last negative number. Our algorithm handles this automatically by tracking both max and min products.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can we solve this without the swap operation?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! Instead of swapping, we can compute both new maximum and minimum using the old values: newMax = max(num, oldMax*num, oldMin*num) and newMin = min(num, oldMax*num, oldMin*num). This is more explicit but requires temporary variables.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How is this different from Maximum Subarray Sum?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        The key difference is that negative numbers can flip products from very large to very small and vice versa. In sum problems, we only track the maximum sum ending at each position. Here, we must track both extremes because multiplication has different properties than addition.
+                    </div>
+                </div>
+            </section>
+
+            <section class="related-problems">
+                <h3>Related Problems</h3>
+                <ul>
+                    <li><a href="../problems/kadanes-algorithm.html">Kadane's Algorithm - Maximum Subarray Sum</a> - The sum version</li>
+                    <li><a href="../problems/maximum-subarray.html">Maximum Subarray</a> - Classic DP problem</li>
+                    <li>Best Time to Buy and Sell Stock (Coming Soon)</li>
+                    <li>Product of Array Except Self (Coming Soon)</li>
+                    <li>Maximum Product of Three Numbers (Coming Soon)</li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

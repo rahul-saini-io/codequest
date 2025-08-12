@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lowest Common Ancestor in BST - Tree Algorithms | DSA Problem Bank</title>
+    <meta name="description" content="Master finding Lowest Common Ancestor in BST with optimal solutions. Learn iterative and recursive approaches using BST properties with code in 5 languages.">
+    <meta name="keywords" content="Lowest Common Ancestor BST, LCA binary search tree, tree algorithms, BST properties, ancestor finding, coding interview trees">
+    <meta property="og:title" content="Lowest Common Ancestor in BST - Tree Algorithms">
+    <meta property="og:description" content="Complete LCA in BST solution with optimal approaches">
+    <meta property="og:type" content="article">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../categories/binary-search-tree.html">BST</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Home</a> > <a href="../categories/binary-search-tree.html">BST</a> > <span>LCA in BST</span>
+        </div>
+    </div>
+
+    <main class="problem-content">
+        <article>
+            <header>
+                <h1>Lowest Common Ancestor in BST</h1>
+            </header>
+
+            <section class="problem-statement">
+                <h2>Problem Statement</h2>
+                <p>Given a binary search tree (BST), find the lowest common ancestor (LCA) of two given nodes in the BST.</p>
+                <p>According to the definition of LCA: "The lowest common ancestor is defined between two nodes p and q as the lowest node in T that has both p and q as descendants (where we allow a node to be a descendant of itself)."</p>
+                
+                <h3>Example</h3>
+                <pre><code>Input: root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8
+        6
+       / \
+      2   8
+     / \ / \
+    0  4 7  9
+      / \
+     3   5
+Output: 6
+Explanation: The LCA of nodes 2 and 8 is 6.
+
+Input: root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 4
+Output: 2
+Explanation: The LCA of nodes 2 and 4 is 2, since a node can be a descendant of itself.</code></pre>
+            </section>
+
+            <section class="approach">
+                <h2>Approach 1: Recursive Solution (Good)</h2>
+                <p>Use BST properties recursively. If both nodes are smaller, go left. If both are larger, go right. Otherwise, current node is the LCA.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('recursive-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('recursive-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('recursive-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('recursive-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('recursive-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="recursive-cpp">
+                        <pre><code>// Definition for a binary tree node
+struct TreeNode {
+    int val;
+    TreeNode *left;
+    TreeNode *right;
+    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+};
+
+TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+    if (!root) return nullptr;
+    
+    // If both nodes are in left subtree
+    if (p-&gt;val &lt; root-&gt;val &amp;&amp; q-&gt;val &lt; root-&gt;val) {
+        return lowestCommonAncestor(root-&gt;left, p, q);
+    }
+    
+    // If both nodes are in right subtree
+    if (p-&gt;val &gt; root-&gt;val &amp;&amp; q-&gt;val &gt; root-&gt;val) {
+        return lowestCommonAncestor(root-&gt;right, p, q);
+    }
+    
+    // If nodes are on different sides, current node is LCA
+    return root;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="recursive-java">
+                        <pre><code>// Definition for a binary tree node
+class TreeNode {
+    int val;
+    TreeNode left;
+    TreeNode right;
+    TreeNode(int x) { val = x; }
+}
+
+public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+    if (root == null) return null;
+    
+    // If both nodes are in left subtree
+    if (p.val &lt; root.val &amp;&amp; q.val &lt; root.val) {
+        return lowestCommonAncestor(root.left, p, q);
+    }
+    
+    // If both nodes are in right subtree
+    if (p.val &gt; root.val &amp;&amp; q.val &gt; root.val) {
+        return lowestCommonAncestor(root.right, p, q);
+    }
+    
+    // If nodes are on different sides, current node is LCA
+    return root;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="recursive-python">
+                        <pre><code># Definition for a binary tree node
+class TreeNode:
+    def __init__(self, x):
+        self.val = x
+        self.left = None
+        self.right = None
+
+def lowest_common_ancestor(root, p, q):
+    if not root:
+        return None
+    
+    # If both nodes are in left subtree
+    if p.val &lt; root.val and q.val &lt; root.val:
+        return lowest_common_ancestor(root.left, p, q)
+    
+    # If both nodes are in right subtree
+    if p.val &gt; root.val and q.val &gt; root.val:
+        return lowest_common_ancestor(root.right, p, q)
+    
+    # If nodes are on different sides, current node is LCA
+    return root</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="recursive-golang">
+                        <pre><code>// Definition for a binary tree node
+type TreeNode struct {
+    Val   int
+    Left  *TreeNode
+    Right *TreeNode
+}
+
+func lowestCommonAncestor(root, p, q *TreeNode) *TreeNode {
+    if root == nil {
+        return nil
+    }
+    
+    // If both nodes are in left subtree
+    if p.Val &lt; root.Val &amp;&amp; q.Val &lt; root.Val {
+        return lowestCommonAncestor(root.Left, p, q)
+    }
+    
+    // If both nodes are in right subtree
+    if p.Val &gt; root.Val &amp;&amp; q.Val &gt; root.Val {
+        return lowestCommonAncestor(root.Right, p, q)
+    }
+    
+    // If nodes are on different sides, current node is LCA
+    return root
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="recursive-javascript">
+                        <pre><code>// Definition for a binary tree node
+function TreeNode(val) {
+    this.val = val;
+    this.left = this.right = null;
+}
+
+function lowestCommonAncestor(root, p, q) {
+    if (!root) return null;
+    
+    // If both nodes are in left subtree
+    if (p.val &lt; root.val &amp;&amp; q.val &lt; root.val) {
+        return lowestCommonAncestor(root.left, p, q);
+    }
+    
+    // If both nodes are in right subtree
+    if (p.val &gt; root.val &amp;&amp; q.val &gt; root.val) {
+        return lowestCommonAncestor(root.right, p, q);
+    }
+    
+    // If nodes are on different sides, current node is LCA
+    return root;
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="approach">
+                <h2>Approach 2: Iterative Solution (Best)</h2>
+                <p>Use the same logic but iteratively to save stack space. Traverse down the tree until we find the split point.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('iterative-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('iterative-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('iterative-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('iterative-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('iterative-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="iterative-cpp">
+                        <pre><code>TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+    TreeNode* current = root;
+    
+    while (current) {
+        // If both nodes are in left subtree
+        if (p-&gt;val &lt; current-&gt;val &amp;&amp; q-&gt;val &lt; current-&gt;val) {
+            current = current-&gt;left;
+        }
+        // If both nodes are in right subtree
+        else if (p-&gt;val &gt; current-&gt;val &amp;&amp; q-&gt;val &gt; current-&gt;val) {
+            current = current-&gt;right;
+        }
+        // Found the split point - current node is LCA
+        else {
+            return current;
+        }
+    }
+    
+    return nullptr; // This should never be reached
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="iterative-java">
+                        <pre><code>public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+    TreeNode current = root;
+    
+    while (current != null) {
+        // If both nodes are in left subtree
+        if (p.val &lt; current.val &amp;&amp; q.val &lt; current.val) {
+            current = current.left;
+        }
+        // If both nodes are in right subtree
+        else if (p.val &gt; current.val &amp;&amp; q.val &gt; current.val) {
+            current = current.right;
+        }
+        // Found the split point - current node is LCA
+        else {
+            return current;
+        }
+    }
+    
+    return null; // This should never be reached
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="iterative-python">
+                        <pre><code>def lowest_common_ancestor(root, p, q):
+    current = root
+    
+    while current:
+        # If both nodes are in left subtree
+        if p.val &lt; current.val and q.val &lt; current.val:
+            current = current.left
+        # If both nodes are in right subtree
+        elif p.val &gt; current.val and q.val &gt; current.val:
+            current = current.right
+        # Found the split point - current node is LCA
+        else:
+            return current
+    
+    return None  # This should never be reached</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="iterative-golang">
+                        <pre><code>func lowestCommonAncestor(root, p, q *TreeNode) *TreeNode {
+    current := root
+    
+    for current != nil {
+        // If both nodes are in left subtree
+        if p.Val &lt; current.Val &amp;&amp; q.Val &lt; current.Val {
+            current = current.Left
+        } else if p.Val &gt; current.Val &amp;&amp; q.Val &gt; current.Val {
+            // If both nodes are in right subtree
+            current = current.Right
+        } else {
+            // Found the split point - current node is LCA
+            return current
+        }
+    }
+    
+    return nil // This should never be reached
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="iterative-javascript">
+                        <pre><code>function lowestCommonAncestor(root, p, q) {
+    let current = root;
+    
+    while (current) {
+        // If both nodes are in left subtree
+        if (p.val &lt; current.val &amp;&amp; q.val &lt; current.val) {
+            current = current.left;
+        }
+        // If both nodes are in right subtree
+        else if (p.val &gt; current.val &amp;&amp; q.val &gt; current.val) {
+            current = current.right;
+        }
+        // Found the split point - current node is LCA
+        else {
+            return current;
+        }
+    }
+    
+    return null; // This should never be reached
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>Algorithm Explanation</h3>
+                <ol>
+                    <li><strong>Start at root:</strong> Begin traversal from the root node.</li>
+                    <li><strong>Compare values:</strong> Compare both target node values with the current node's value.</li>
+                    <li><strong>Go left:</strong> If both target values are smaller than current, move to left subtree.</li>
+                    <li><strong>Go right:</strong> If both target values are larger than current, move to right subtree.</li>
+                    <li><strong>Found LCA:</strong> If target values are on different sides (or one equals current), current node is the LCA.</li>
+                </ol>
+            </section>
+
+            <section class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <table class="complexity-table">
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th>Time Complexity</th>
+                            <th>Space Complexity</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Recursive</td>
+                            <td>O(h)</td>
+                            <td>O(h)</td>
+                            <td>h = height of tree, stack space for recursion</td>
+                        </tr>
+                        <tr>
+                            <td>Iterative</td>
+                            <td>O(h)</td>
+                            <td>O(1)</td>
+                            <td>Constant space, no recursion stack</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><strong>Note:</strong> In the worst case (skewed tree), h = n. In a balanced BST, h = log n.</p>
+            </section>
+
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Why does this approach work only for BSTs?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        This approach leverages the BST property where left subtree contains smaller values and right subtree contains larger values. In a general binary tree, we can't determine the location of nodes based on their values alone, so we'd need to search both subtrees.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What if one of the target nodes doesn't exist in the BST?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        The problem statement guarantees that both p and q exist in the BST. If they didn't exist, our algorithm might return an incorrect result, so we'd need to first verify that both nodes exist before finding their LCA.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can a node be its own ancestor?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, according to the problem definition, a node can be a descendant of itself. This means if we're looking for LCA of nodes A and B, and A is an ancestor of B (or vice versa), then A would be the LCA.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How is this different from LCA in a general binary tree?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        In a general binary tree, we need to search both subtrees and use post-order traversal since we can't determine node locations by their values. The BST property allows us to determine the search direction without exploring both subtrees, making it more efficient.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What if the BST contains duplicate values?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Standard BST definitions don't allow duplicates. If duplicates were allowed with a specific rule (e.g., duplicates go left), we'd need to modify our comparison logic to handle the equality case according to that rule.
+                    </div>
+                </div>
+            </section>
+
+            <section class="related-problems">
+                <h3>Related Problems</h3>
+                <ul>
+                    <li><a href="../problems/validate-bst.html">Validate Binary Search Tree</a> - BST property validation</li>
+                    <li>Lowest Common Ancestor of Binary Tree (Coming Soon) - General binary tree version</li>
+                    <li>Insert into BST (Coming Soon)</li>
+                    <li>Delete Node in BST (Coming Soon)</li>
+                    <li>Search in BST (Coming Soon)</li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

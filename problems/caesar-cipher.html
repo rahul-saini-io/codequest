@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caesar Cipher Algorithm - String Encoding & Decoding | Coding Interview</title>
+    <meta name="description" content="Master Caesar Cipher algorithm for string encoding and decoding. Learn modular arithmetic, character shifting, and cryptography basics. Complete coding interview preparation with examples in C++, Java, Python, Go, JavaScript.">
+    <meta name="keywords" content="caesar cipher, string encoding, character shifting, modular arithmetic, cryptography algorithm, string manipulation, alphabet rotation, cipher algorithm, coding interview string problems, encryption decryption, character encoding, string transformation">
+    <meta property="og:title" content="Caesar Cipher Algorithm - String Encoding & Character Shifting">
+    <meta property="og:description" content="Master Caesar Cipher with optimal character shifting solution. Complete coding interview guide with cryptography examples in 5 programming languages.">
+    <meta property="og:type" content="article">
+    <meta name="author" content="DSA Problem Bank">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://codequest.space/problems/caesar-cipher.html">
+    <meta property="og:url" content="https://codequest.space/problems/caesar-cipher.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Caesar Cipher Algorithm - String Encryption Technique">
+    <meta name="twitter:description" content="Learn Caesar Cipher algorithm with optimal character shifting solution. Complete with cryptography examples and complexity analysis.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Caesar Cipher Algorithm - String Encoding & Decoding",
+        "description": "Master Caesar Cipher algorithm for string encoding and decoding with optimal character shifting solution. Complete coding interview preparation.",
+        "author": {
+            "@type": "Organization",
+            "name": "DSA Problem Bank"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "DSA Problem Bank"
+        },
+        "datePublished": "2024-08-11",
+        "dateModified": "2024-08-11",
+        "programmingLanguage": ["C++", "Java", "Python", "Go", "JavaScript"],
+        "articleSection": "String Algorithms",
+        "difficulty": "Easy",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(1)"
+    }
+    </script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html#categories">Categories</a>
+                    <a href="../categories/strings.html">Strings</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="problem-header">
+                <div class="breadcrumb">
+                    <a href="../index.html">Home</a> > 
+                    <a href="../categories/strings.html">Strings</a> > 
+                    <span>Caesar Cipher</span>
+                </div>
+                <h1>Caesar Cipher Algorithm</h1>
+                <div class="problem-meta">
+                    <span class="difficulty easy">Easy</span>
+                    <span class="category">String Manipulation</span>
+                    <span class="technique">Modular Arithmetic</span>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Problem Statement</h2>
+                <p>Given a non-empty string of lowercase letters and a non-negative integer representing a key, write a function that returns a new string obtained by shifting every letter in the input string by k positions in the alphabet, where k is the key.</p>
+                <p>Note that letters should "wrap" around the alphabet; in other words, the letter 'z' shifted by one returns the letter 'a'.</p>
+
+                <div class="example">
+                    <h3>Example</h3>
+                    <div class="example-item">
+                        <strong>Input:</strong> string = "xyz", key = 2<br>
+                        <strong>Output:</strong> "zab"<br>
+                        <strong>Explanation:</strong> 'x' + 2 = 'z', 'y' + 2 = 'a' (wraps around), 'z' + 2 = 'b' (wraps around)
+                    </div>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Example Walkthrough</h2>
+                <div class="walkthrough">
+                    <h3>Input: "xyz", key = 2</h3>
+                    
+                    <div class="step">
+                        <h4>Step 1: Process character 'x'</h4>
+                        <p><strong>Current character:</strong> 'x' (position 23 in alphabet)</p>
+                        <p><strong>Add key:</strong> 23 + 2 = 25</p>
+                        <p><strong>Check wrap:</strong> 25 ≤ 25 (no wrap needed)</p>
+                        <p><strong>Result character:</strong> 'z' (position 25)</p>
+                        <p><strong>Result so far:</strong> "z"</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 2: Process character 'y'</h4>
+                        <p><strong>Current character:</strong> 'y' (position 24 in alphabet)</p>
+                        <p><strong>Add key:</strong> 24 + 2 = 26</p>
+                        <p><strong>Check wrap:</strong> 26 > 25, so apply modulo: 26 % 26 = 0</p>
+                        <p><strong>Result character:</strong> 'a' (position 0)</p>
+                        <p><strong>Result so far:</strong> "za"</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 3: Process character 'z'</h4>
+                        <p><strong>Current character:</strong> 'z' (position 25 in alphabet)</p>
+                        <p><strong>Add key:</strong> 25 + 2 = 27</p>
+                        <p><strong>Check wrap:</strong> 27 > 25, so apply modulo: 27 % 26 = 1</p>
+                        <p><strong>Result character:</strong> 'b' (position 1)</p>
+                        <p><strong>Final result:</strong> "zab"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Solutions</h2>
+                
+                <div class="approach">
+                    <h3>Approach: Modular Arithmetic</h3>
+                    <p><strong>Intuition:</strong> Use modular arithmetic to handle character wrapping around the alphabet. Convert characters to indices (0-25), apply the shift with modulo operation, and convert back to characters.</p>
+                    
+                    <div class="code-container">
+                        <div class="code-tabs">
+                            <button class="tab-button active" data-lang="python">Python</button>
+                            <button class="tab-button" data-lang="cpp">C++</button>
+                            <button class="tab-button" data-lang="java">Java</button>
+                            <button class="tab-button" data-lang="go">Go</button>
+                            <button class="tab-button" data-lang="javascript">JavaScript</button>
+                        </div>
+
+                        <div id="python" class="code-tab active">
+<pre><code>def caesar_cipher(string, key):
+    result = ""
+    alphabet = "abcdefghijklmnopqrstuvwxyz"
+    
+    for char in string:
+        # Find current position in alphabet
+        char_index = alphabet.index(char)
+        
+        # Apply shift with modulo for wrapping
+        new_index = (char_index + key) % 26
+        
+        # Add shifted character to result
+        result += alphabet[new_index]
+    
+    return result
+
+# Test
+string = "xyz"
+key = 2
+print(caesar_cipher(string, key))  # Output: "zab"
+</code></pre>
+                        </div>
+
+                        <div id="cpp" class="code-tab">
+<pre><code>#include &lt;string&gt;
+#include &lt;iostream&gt;
+using namespace std;
+
+string caesarCipher(string str, int key) {
+    string result = "";
+    
+    for (char c : str) {
+        // Convert to 0-25 range
+        int charIndex = c - 'a';
+        
+        // Apply shift with modulo
+        int newIndex = (charIndex + key) % 26;
+        
+        // Convert back to character
+        result += char('a' + newIndex);
+    }
+    
+    return result;
+}
+
+int main() {
+    string str = "xyz";
+    int key = 2;
+    cout &lt;&lt; caesarCipher(str, key) &lt;&lt; endl;  // Output: zab
+    return 0;
+}
+</code></pre>
+                        </div>
+
+                        <div id="java" class="code-tab">
+<pre><code>public class CaesarCipher {
+    public static String caesarCipher(String str, int key) {
+        StringBuilder result = new StringBuilder();
+        
+        for (char c : str.toCharArray()) {
+            // Convert to 0-25 range
+            int charIndex = c - 'a';
+            
+            // Apply shift with modulo
+            int newIndex = (charIndex + key) % 26;
+            
+            // Convert back to character
+            result.append((char)('a' + newIndex));
+        }
+        
+        return result.toString();
+    }
+    
+    public static void main(String[] args) {
+        String str = "xyz";
+        int key = 2;
+        System.out.println(caesarCipher(str, key));  // Output: zab
+    }
+}
+</code></pre>
+                        </div>
+
+                        <div id="go" class="code-tab">
+<pre><code>package main
+
+import "fmt"
+
+func caesarCipher(str string, key int) string {
+    result := ""
+    
+    for _, char := range str {
+        // Convert to 0-25 range
+        charIndex := int(char - 'a')
+        
+        // Apply shift with modulo
+        newIndex := (charIndex + key) % 26
+        
+        // Convert back to character
+        result += string(rune('a' + newIndex))
+    }
+    
+    return result
+}
+
+func main() {
+    str := "xyz"
+    key := 2
+    fmt.Println(caesarCipher(str, key))  // Output: zab
+}
+</code></pre>
+                        </div>
+
+                        <div id="javascript" class="code-tab">
+<pre><code>function caesarCipher(str, key) {
+    let result = "";
+    
+    for (let char of str) {
+        // Convert to 0-25 range
+        let charIndex = char.charCodeAt(0) - 'a'.charCodeAt(0);
+        
+        // Apply shift with modulo
+        let newIndex = (charIndex + key) % 26;
+        
+        // Convert back to character
+        result += String.fromCharCode('a'.charCodeAt(0) + newIndex);
+    }
+    
+    return result;
+}
+
+// Test
+const str = "xyz";
+const key = 2;
+console.log(caesarCipher(str, key));  // Output: zab
+</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <div class="complexity-item">
+                    <h3>Time Complexity: O(n)</h3>
+                    <p>Where n is the length of the input string. We iterate through each character once.</p>
+                </div>
+                <div class="complexity-item">
+                    <h3>Space Complexity: O(1)</h3>
+                    <p>We only use a constant amount of extra space (excluding the output string which is required).</p>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Key Insights</h2>
+                <ul>
+                    <li><strong>Modular Arithmetic:</strong> Use modulo 26 to handle alphabet wrapping efficiently</li>
+                    <li><strong>Character Mapping:</strong> Convert characters to 0-25 range for easier arithmetic</li>
+                    <li><strong>Wrapping Logic:</strong> (index + key) % 26 handles both normal and wrap-around cases</li>
+                    <li><strong>ASCII Conversion:</strong> Use character arithmetic (char - 'a') for index calculation</li>
+                </ul>
+            </div>
+
+            <div class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What happens when key is larger than 26?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The modulo operation handles this automatically. For example, key = 28 is equivalent to key = 2 (28 % 26 = 2).</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How do you handle negative keys for decryption?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>For negative keys, use ((index + key) % 26 + 26) % 26 to ensure positive result, or convert negative key to positive: key = (26 - abs(key)) % 26.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can this algorithm handle uppercase letters?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The current implementation handles only lowercase. For uppercase, check if character is uppercase and use 'A' instead of 'a' for the base character.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What's the historical significance of Caesar Cipher?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Named after Julius Caesar, who used it with a shift of 3 to communicate with his generals. It's one of the simplest and most widely known encryption techniques.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How secure is Caesar Cipher in modern cryptography?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Not secure at all! With only 25 possible keys, it can be easily broken by brute force. It's now used mainly for educational purposes and simple obfuscation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="related-problems">
+                <h2>Related Problems</h2>
+                <div class="problem-links">
+                    <a href="run-length-encoding.html" class="problem-link">
+                        <h3>Run Length Encoding</h3>
+                        <p>String compression and character manipulation</p>
+                    </a>
+                    <a href="palindrome-check.html" class="problem-link">
+                        <h3>Palindrome Check</h3>
+                        <p>String reversal and character comparison</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

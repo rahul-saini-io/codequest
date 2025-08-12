@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Document Algorithm - Character Availability Check | Coding Interview</title>
+    <meta name="description" content="Master Generate Document algorithm using character frequency validation. Learn string composition checking, character availability analysis, and hash table counting. Complete coding interview preparation with examples in C++, Java, Python, Go, JavaScript.">
+    <meta name="keywords" content="generate document, character availability, string composition, character frequency validation, hash table counting, document generation check, character availability algorithm, string formation validation, coding interview string problems, character inventory check">
+    <meta property="og:title" content="Generate Document Algorithm - Character Availability Check">
+    <meta property="og:description" content="Master Generate Document algorithm with optimal character frequency validation. Complete coding interview guide with string composition examples in 5 programming languages.">
+    <meta property="og:type" content="article">
+    <meta name="author" content="DSA Problem Bank">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://codequest.space/problems/generate-document.html">
+    <meta property="og:url" content="https://codequest.space/problems/generate-document.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Generate Document Algorithm - String Composition Check">
+    <meta name="twitter:description" content="Learn Generate Document algorithm with optimal character availability solution. Complete with frequency validation examples and complexity analysis.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Generate Document Algorithm - Character Availability Check",
+        "description": "Master Generate Document algorithm using character frequency validation for string composition checking and availability analysis.",
+        "author": {
+            "@type": "Organization",
+            "name": "DSA Problem Bank"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "DSA Problem Bank"
+        },
+        "datePublished": "2024-08-11",
+        "dateModified": "2024-08-11",
+        "programmingLanguage": ["C++", "Java", "Python", "Go", "JavaScript"],
+        "articleSection": "String Algorithms",
+        "difficulty": "Easy",
+        "timeComplexity": "O(n+m)",
+        "spaceComplexity": "O(c)"
+    }
+    </script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html#categories">Categories</a>
+                    <a href="../categories/strings.html">Strings</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="problem-header">
+                <div class="breadcrumb">
+                    <a href="../index.html">Home</a> > 
+                    <a href="../categories/strings.html">Strings</a> > 
+                    <span>Generate Document</span>
+                </div>
+                <h1>Generate Document Algorithm</h1>
+                <div class="problem-meta">
+                    <span class="difficulty easy">Easy</span>
+                    <span class="category">String Validation</span>
+                    <span class="technique">Hash Table</span>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Problem Statement</h2>
+                <p>You're given a string of available characters and a string representing a document that you want to generate. Write a function that determines if you can generate the document using the available characters.</p>
+                <p>If you can generate the document, your function should return true; otherwise, it should return false.</p>
+                <p>You're only able to generate the document if the frequency of unique characters in the characters string is greater than or equal to the frequency of unique characters in the document string. For example, if you're given characters = "abcabc" and document = "aabbccc", you cannot generate the document because you're missing one 'c'.</p>
+                <p>The document that you want to generate may contain any characters, including special characters, capital letters, numbers, and spaces.</p>
+
+                <div class="example">
+                    <h3>Examples</h3>
+                    <div class="example-item">
+                        <strong>Input:</strong> <br>
+                        characters = "Bste!hetsi ogEAxpelrt x "<br>
+                        document = "AlgoExpert is the Best!"<br>
+                        <strong>Output:</strong> true<br>
+                        <strong>Explanation:</strong> All characters in the document are available with sufficient frequency
+                    </div>
+                    <div class="example-item">
+                        <strong>Input:</strong> <br>
+                        characters = "abc"<br>
+                        document = "abcc"<br>
+                        <strong>Output:</strong> false<br>
+                        <strong>Explanation:</strong> Need 2 'c' characters but only have 1 available
+                    </div>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Example Walkthrough</h2>
+                <div class="walkthrough">
+                    <h3>Input: characters = "Bste!hetsi ogEAxpelrt x ", document = "AlgoExpert is the Best!"</h3>
+                    
+                    <div class="step">
+                        <h4>Step 1: Build character frequency map</h4>
+                        <p><strong>Available characters:</strong> "Bste!hetsi ogEAxpelrt x "</p>
+                        <p><strong>Count each character:</strong></p>
+                        <ul>
+                            <li>'B': 1, 's': 2, 't': 4, 'e': 4, '!': 1</li>
+                            <li>'h': 1, 'i': 1, ' ': 3, 'o': 1, 'g': 1</li>
+                            <li>'E': 1, 'A': 1, 'x': 2, 'p': 1, 'l': 1, 'r': 2</li>
+                        </ul>
+                        <p><strong>Frequency map:</strong> {'B':1, 's':2, 't':4, 'e':4, '!':1, 'h':1, 'i':1, ' ':3, 'o':1, 'g':1, 'E':1, 'A':1, 'x':2, 'p':1, 'l':1, 'r':2}</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 2: Check document character by character</h4>
+                        <p><strong>Document:</strong> "AlgoExpert is the Best!"</p>
+                        <p><strong>Process each character:</strong></p>
+                        <ul>
+                            <li>'A': available (count: 1 → 0) ✓</li>
+                            <li>'l': available (count: 1 → 0) ✓</li>
+                            <li>'g': available (count: 1 → 0) ✓</li>
+                            <li>'o': available (count: 1 → 0) ✓</li>
+                            <li>'E': available (count: 1 → 0) ✓</li>
+                            <li>'x': available (count: 2 → 1) ✓</li>
+                            <li>'p': available (count: 1 → 0) ✓</li>
+                            <li>'e': available (count: 4 → 3) ✓</li>
+                            <li>'r': available (count: 2 → 1) ✓</li>
+                            <li>'t': available (count: 4 → 3) ✓</li>
+                            <li>' ': available (count: 3 → 2) ✓</li>
+                            <li>Continue for all characters...</li>
+                        </ul>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 3: Result</h4>
+                        <p><strong>All characters processed successfully:</strong> No character count went negative</p>
+                        <p><strong>Result:</strong> Return true - document can be generated</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Solutions</h2>
+                
+                <div class="approach">
+                    <h3>Approach: Character Frequency Counting</h3>
+                    <p><strong>Intuition:</strong> Build a frequency map of available characters, then iterate through the document decreasing counts. If any character count becomes negative, the document cannot be generated.</p>
+                    
+                    <div class="code-container">
+                        <div class="code-tabs">
+                            <button class="tab-button active" data-lang="python">Python</button>
+                            <button class="tab-button" data-lang="cpp">C++</button>
+                            <button class="tab-button" data-lang="java">Java</button>
+                            <button class="tab-button" data-lang="go">Go</button>
+                            <button class="tab-button" data-lang="javascript">JavaScript</button>
+                        </div>
+
+                        <div id="python" class="code-tab active">
+<pre><code>def generate_document(characters, document):
+    # Step 1: Build frequency map of available characters
+    char_count = {}
+    for char in characters:
+        char_count[char] = char_count.get(char, 0) + 1
+    
+    # Step 2: Check if document can be generated
+    for char in document:
+        if char not in char_count or char_count[char] == 0:
+            return False
+        char_count[char] -= 1
+    
+    return True
+
+# Test cases
+chars = "Bste!hetsi ogEAxpelrt x "
+doc = "AlgoExpert is the Best!"
+print(generate_document(chars, doc))  # True
+
+chars2 = "abc"
+doc2 = "abcc"
+print(generate_document(chars2, doc2))  # False
+</code></pre>
+                        </div>
+
+                        <div id="cpp" class="code-tab">
+<pre><code>#include &lt;string&gt;
+#include &lt;unordered_map&gt;
+#include &lt;iostream&gt;
+using namespace std;
+
+bool generateDocument(string characters, string document) {
+    // Step 1: Build frequency map of available characters
+    unordered_map&lt;char, int&gt; charCount;
+    for (char c : characters) {
+        charCount[c]++;
+    }
+    
+    // Step 2: Check if document can be generated
+    for (char c : document) {
+        if (charCount[c] == 0) {
+            return false;
+        }
+        charCount[c]--;
+    }
+    
+    return true;
+}
+
+int main() {
+    string chars = "Bste!hetsi ogEAxpelrt x ";
+    string doc = "AlgoExpert is the Best!";
+    cout &lt;&lt; generateDocument(chars, doc) &lt;&lt; endl;  // 1 (true)
+    
+    string chars2 = "abc";
+    string doc2 = "abcc";
+    cout &lt;&lt; generateDocument(chars2, doc2) &lt;&lt; endl;  // 0 (false)
+    return 0;
+}
+</code></pre>
+                        </div>
+
+                        <div id="java" class="code-tab">
+<pre><code>import java.util.*;
+
+public class GenerateDocument {
+    public static boolean generateDocument(String characters, String document) {
+        // Step 1: Build frequency map of available characters
+        Map&lt;Character, Integer&gt; charCount = new HashMap&lt;&gt;();
+        for (char c : characters.toCharArray()) {
+            charCount.put(c, charCount.getOrDefault(c, 0) + 1);
+        }
+        
+        // Step 2: Check if document can be generated
+        for (char c : document.toCharArray()) {
+            if (!charCount.containsKey(c) || charCount.get(c) == 0) {
+                return false;
+            }
+            charCount.put(c, charCount.get(c) - 1);
+        }
+        
+        return true;
+    }
+    
+    public static void main(String[] args) {
+        String chars = "Bste!hetsi ogEAxpelrt x ";
+        String doc = "AlgoExpert is the Best!";
+        System.out.println(generateDocument(chars, doc));  // true
+        
+        String chars2 = "abc";
+        String doc2 = "abcc";
+        System.out.println(generateDocument(chars2, doc2));  // false
+    }
+}
+</code></pre>
+                        </div>
+
+                        <div id="go" class="code-tab">
+<pre><code>package main
+
+import "fmt"
+
+func generateDocument(characters, document string) bool {
+    // Step 1: Build frequency map of available characters
+    charCount := make(map[rune]int)
+    for _, char := range characters {
+        charCount[char]++
+    }
+    
+    // Step 2: Check if document can be generated
+    for _, char := range document {
+        if charCount[char] == 0 {
+            return false
+        }
+        charCount[char]--
+    }
+    
+    return true
+}
+
+func main() {
+    chars := "Bste!hetsi ogEAxpelrt x "
+    doc := "AlgoExpert is the Best!"
+    fmt.Println(generateDocument(chars, doc))  // true
+    
+    chars2 := "abc"
+    doc2 := "abcc"
+    fmt.Println(generateDocument(chars2, doc2))  // false
+}
+</code></pre>
+                        </div>
+
+                        <div id="javascript" class="code-tab">
+<pre><code>function generateDocument(characters, document) {
+    // Step 1: Build frequency map of available characters
+    const charCount = {};
+    for (let char of characters) {
+        charCount[char] = (charCount[char] || 0) + 1;
+    }
+    
+    // Step 2: Check if document can be generated
+    for (let char of document) {
+        if (!charCount[char] || charCount[char] === 0) {
+            return false;
+        }
+        charCount[char]--;
+    }
+    
+    return true;
+}
+
+// Test cases
+const chars = "Bste!hetsi ogEAxpelrt x ";
+const doc = "AlgoExpert is the Best!";
+console.log(generateDocument(chars, doc));  // true
+
+const chars2 = "abc";
+const doc2 = "abcc";
+console.log(generateDocument(chars2, doc2));  // false
+</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <div class="complexity-item">
+                    <h3>Time Complexity: O(n + m)</h3>
+                    <p>Where n is the length of the characters string and m is the length of the document string. We iterate through both strings once.</p>
+                </div>
+                <div class="complexity-item">
+                    <h3>Space Complexity: O(c)</h3>
+                    <p>Where c is the number of unique characters in the characters string. In the worst case, this could be O(n) if all characters are unique.</p>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Key Insights</h2>
+                <ul>
+                    <li><strong>Character Inventory:</strong> Build a complete inventory of available characters before checking requirements</li>
+                    <li><strong>Decremental Checking:</strong> Decrease available count for each character used in the document</li>
+                    <li><strong>Early Termination:</strong> Return false immediately when a required character is unavailable</li>
+                    <li><strong>Case Sensitivity:</strong> The algorithm is case-sensitive, treating 'A' and 'a' as different characters</li>
+                </ul>
+            </div>
+
+            <div class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What happens with special characters and spaces?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The algorithm treats all characters equally, including spaces, punctuation, and special characters. Each must be available in the characters string.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Is this algorithm case-sensitive?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, the algorithm is case-sensitive. 'A' and 'a' are treated as completely different characters with separate counts.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can we optimize for very long character strings?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The current approach is already optimal. We need to process the entire characters string at least once to build an accurate frequency map.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What if the document is empty?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>An empty document can always be "generated" since no characters are required. The function will return true after the empty loop.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How to handle Unicode characters?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The algorithm works correctly with Unicode characters. Each unique Unicode character is treated as a distinct key in the hash map.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="related-problems">
+                <h2>Related Problems</h2>
+                <div class="problem-links">
+                    <a href="first-non-repeating-character.html" class="problem-link">
+                        <h3>First Non-Repeating Character</h3>
+                        <p>Character frequency analysis and hash table usage</p>
+                    </a>
+                    <a href="common-characters.html" class="problem-link">
+                        <h3>Common Characters</h3>
+                        <p>Character frequency comparison across multiple strings</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Run Length Encoding Algorithm - String Compression Technique | Coding Interview</title>
+    <meta name="description" content="Master Run Length Encoding algorithm for string compression and data encoding. Learn character counting, string manipulation, and compression techniques. Complete coding interview preparation with examples in C++, Java, Python, Go, JavaScript.">
+    <meta name="keywords" content="run length encoding, string compression, data compression algorithm, character counting, string encoding, compression technique, data encoding algorithm, string manipulation coding interview, character repetition encoding, lossless compression">
+    <meta property="og:title" content="Run Length Encoding Algorithm - String Compression Technique">
+    <meta property="og:description" content="Master Run Length Encoding with optimal string compression solution. Complete coding interview guide with data compression examples in 5 programming languages.">
+    <meta property="og:type" content="article">
+    <meta name="author" content="DSA Problem Bank">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://codequest.space/problems/run-length-encoding.html">
+    <meta property="og:url" content="https://codequest.space/problems/run-length-encoding.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Run Length Encoding Algorithm - String Compression">
+    <meta name="twitter:description" content="Learn Run Length Encoding algorithm with optimal compression solution. Complete with string encoding examples and complexity analysis.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Run Length Encoding Algorithm - String Compression Technique",
+        "description": "Master Run Length Encoding algorithm for string compression and data encoding with character counting and manipulation techniques.",
+        "author": {
+            "@type": "Organization",
+            "name": "DSA Problem Bank"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "DSA Problem Bank"
+        },
+        "datePublished": "2024-08-11",
+        "dateModified": "2024-08-11",
+        "programmingLanguage": ["C++", "Java", "Python", "Go", "JavaScript"],
+        "articleSection": "String Algorithms",
+        "difficulty": "Easy",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(1)"
+    }
+    </script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html#categories">Categories</a>
+                    <a href="../categories/strings.html">Strings</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="problem-header">
+                <div class="breadcrumb">
+                    <a href="../index.html">Home</a> > 
+                    <a href="../categories/strings.html">Strings</a> > 
+                    <span>Run Length Encoding</span>
+                </div>
+                <h1>Run Length Encoding Algorithm</h1>
+                <div class="problem-meta">
+                    <span class="difficulty easy">Easy</span>
+                    <span class="category">String Compression</span>
+                    <span class="technique">Character Counting</span>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Problem Statement</h2>
+                <p>Write a function that takes in a non-empty string and returns its run-length encoding.</p>
+                <p>From Wikipedia, "run-length encoding is a form of lossless data compression in which runs of data are stored as a single data value and count, rather than as the original run."</p>
+                <p>For this problem, a run of data is any sequence of consecutive, identical characters. So the run "AAA" would be run-length-encoded as "3A".</p>
+                <p>To make things more complicated, however, the input string can contain all sorts of special characters, including numbers. And since encoded data must be decodable, this means that we can't naively run-length-encode long runs. For example, the run "AAAAAAAAAAAA" (12 As), can't naively be encoded as "12A", since this string can be decoded as either "AAAAAAAAAAAA" or "1AA". Thus, long runs (runs of 10 or more characters) should be encoded in a split fashion; the aforementioned run should be encoded as "9A3A".</p>
+
+                <div class="example">
+                    <h3>Examples</h3>
+                    <div class="example-item">
+                        <strong>Input:</strong> "AAAAAAAAAAAABBBBCCCDDDDDDDDDD"<br>
+                        <strong>Output:</strong> "9A3A4B3C9D1D"<br>
+                        <strong>Explanation:</strong> 12 A's → "9A3A", 4 B's → "4B", 3 C's → "3C", 10 D's → "9D1D"
+                    </div>
+                    <div class="example-item">
+                        <strong>Input:</strong> "abc"<br>
+                        <strong>Output:</strong> "1a1b1c"<br>
+                        <strong>Explanation:</strong> Each character appears once
+                    </div>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Example Walkthrough</h2>
+                <div class="walkthrough">
+                    <h3>Input: "AAAAAAAAAAAABBBBCCCDDDDDDDDDD"</h3>
+                    
+                    <div class="step">
+                        <h4>Step 1: Initialize variables</h4>
+                        <p><strong>count = 1</strong> (start counting first character)</p>
+                        <p><strong>prev = 'A'</strong> (first character)</p>
+                        <p><strong>result = ""</strong> (empty result string)</p>
+                        <p><strong>Start from index 1</strong> (second character)</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 2: Process characters A (indices 1-11)</h4>
+                        <p><strong>Characters 1-8:</strong> All 'A', count increases: 2, 3, 4, 5, 6, 7, 8, 9</p>
+                        <p><strong>Character 9:</strong> Still 'A', but count reaches 9 (maximum)</p>
+                        <p><strong>Action:</strong> Append "9A" to result, reset count = 1, prev = 'A'</p>
+                        <p><strong>Characters 10-11:</strong> 'A', 'A' → count becomes 3</p>
+                        <p><strong>Result so far:</strong> "9A"</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 3: Encounter different character 'B' (index 12)</h4>
+                        <p><strong>prev = 'A', current = 'B':</strong> Characters differ</p>
+                        <p><strong>Action:</strong> Append "3A" to result (count=3, prev='A')</p>
+                        <p><strong>Reset:</strong> count = 1, prev = 'B'</p>
+                        <p><strong>Result so far:</strong> "9A3A"</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 4: Process remaining characters</h4>
+                        <p><strong>B's (indices 13-15):</strong> count = 4, append "4B"</p>
+                        <p><strong>C's (indices 16-18):</strong> count = 3, append "3C"</p>
+                        <p><strong>D's (indices 19-28):</strong> 10 D's total</p>
+                        <ul>
+                            <li>First 9 D's: append "9D"</li>
+                            <li>Last 1 D: append "1D" (handled at end)</li>
+                        </ul>
+                        <p><strong>Final result:</strong> "9A3A4B3C9D1D"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Solutions</h2>
+                
+                <div class="approach">
+                    <h3>Approach: Character Counting with Maximum Run Limit</h3>
+                    <p><strong>Intuition:</strong> Iterate through the string counting consecutive characters. When count reaches 9 or character changes, append the count and character to result. Handle the last run separately.</p>
+                    
+                    <div class="code-container">
+                        <div class="code-tabs">
+                            <button class="tab-button active" data-lang="python">Python</button>
+                            <button class="tab-button" data-lang="cpp">C++</button>
+                            <button class="tab-button" data-lang="java">Java</button>
+                            <button class="tab-button" data-lang="go">Go</button>
+                            <button class="tab-button" data-lang="javascript">JavaScript</button>
+                        </div>
+
+                        <div id="python" class="code-tab active">
+<pre><code>def run_length_encoding(s):
+    if not s:
+        return ""
+    
+    result = ""
+    count = 1
+    prev_char = s[0]
+    
+    for i in range(1, len(s)):
+        curr_char = s[i]
+        
+        # If count reaches 9 or character changes
+        if count == 9 or prev_char != curr_char:
+            result += str(count) + prev_char
+            count = 1
+            prev_char = curr_char
+        else:
+            count += 1
+    
+    # Handle the last run
+    result += str(count) + prev_char
+    
+    return result
+
+# Test cases
+print(run_length_encoding("AAAAAAAAAAAABBBBCCCDDDDDDDDDD"))  # "9A3A4B3C9D1D"
+print(run_length_encoding("abc"))  # "1a1b1c"
+print(run_length_encoding("AAAAAA"))  # "6A"
+</code></pre>
+                        </div>
+
+                        <div id="cpp" class="code-tab">
+<pre><code>#include &lt;string&gt;
+#include &lt;iostream&gt;
+using namespace std;
+
+string runLengthEncoding(string s) {
+    if (s.empty()) return "";
+    
+    string result = "";
+    int count = 1;
+    char prevChar = s[0];
+    
+    for (int i = 1; i &lt; s.length(); i++) {
+        char currChar = s[i];
+        
+        // If count reaches 9 or character changes
+        if (count == 9 || prevChar != currChar) {
+            result += to_string(count) + prevChar;
+            count = 1;
+            prevChar = currChar;
+        } else {
+            count++;
+        }
+    }
+    
+    // Handle the last run
+    result += to_string(count) + prevChar;
+    
+    return result;
+}
+
+int main() {
+    cout &lt;&lt; runLengthEncoding("AAAAAAAAAAAABBBBCCCDDDDDDDDDD") &lt;&lt; endl;
+    cout &lt;&lt; runLengthEncoding("abc") &lt;&lt; endl;
+    return 0;
+}
+</code></pre>
+                        </div>
+
+                        <div id="java" class="code-tab">
+<pre><code>public class RunLengthEncoding {
+    public static String runLengthEncoding(String s) {
+        if (s.isEmpty()) return "";
+        
+        StringBuilder result = new StringBuilder();
+        int count = 1;
+        char prevChar = s.charAt(0);
+        
+        for (int i = 1; i &lt; s.length(); i++) {
+            char currChar = s.charAt(i);
+            
+            // If count reaches 9 or character changes
+            if (count == 9 || prevChar != currChar) {
+                result.append(count).append(prevChar);
+                count = 1;
+                prevChar = currChar;
+            } else {
+                count++;
+            }
+        }
+        
+        // Handle the last run
+        result.append(count).append(prevChar);
+        
+        return result.toString();
+    }
+    
+    public static void main(String[] args) {
+        System.out.println(runLengthEncoding("AAAAAAAAAAAABBBBCCCDDDDDDDDDD"));
+        System.out.println(runLengthEncoding("abc"));
+    }
+}
+</code></pre>
+                        </div>
+
+                        <div id="go" class="code-tab">
+<pre><code>package main
+
+import (
+    "fmt"
+    "strconv"
+)
+
+func runLengthEncoding(s string) string {
+    if len(s) == 0 {
+        return ""
+    }
+    
+    result := ""
+    count := 1
+    prevChar := rune(s[0])
+    
+    for i := 1; i &lt; len(s); i++ {
+        currChar := rune(s[i])
+        
+        // If count reaches 9 or character changes
+        if count == 9 || prevChar != currChar {
+            result += strconv.Itoa(count) + string(prevChar)
+            count = 1
+            prevChar = currChar
+        } else {
+            count++
+        }
+    }
+    
+    // Handle the last run
+    result += strconv.Itoa(count) + string(prevChar)
+    
+    return result
+}
+
+func main() {
+    fmt.Println(runLengthEncoding("AAAAAAAAAAAABBBBCCCDDDDDDDDDD"))
+    fmt.Println(runLengthEncoding("abc"))
+}
+</code></pre>
+                        </div>
+
+                        <div id="javascript" class="code-tab">
+<pre><code>function runLengthEncoding(s) {
+    if (s.length === 0) return "";
+    
+    let result = "";
+    let count = 1;
+    let prevChar = s[0];
+    
+    for (let i = 1; i < s.length; i++) {
+        const currChar = s[i];
+        
+        // If count reaches 9 or character changes
+        if (count === 9 || prevChar !== currChar) {
+            result += count + prevChar;
+            count = 1;
+            prevChar = currChar;
+        } else {
+            count++;
+        }
+    }
+    
+    // Handle the last run
+    result += count + prevChar;
+    
+    return result;
+}
+
+// Test cases
+console.log(runLengthEncoding("AAAAAAAAAAAABBBBCCCDDDDDDDDDD"));
+console.log(runLengthEncoding("abc"));
+</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <div class="complexity-item">
+                    <h3>Time Complexity: O(n)</h3>
+                    <p>Where n is the length of the input string. We iterate through the string once, performing constant-time operations for each character.</p>
+                </div>
+                <div class="complexity-item">
+                    <h3>Space Complexity: O(1)</h3>
+                    <p>We only use a constant amount of extra space for variables (excluding the output string which is required).</p>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Key Insights</h2>
+                <ul>
+                    <li><strong>Maximum Run Limit:</strong> Cap runs at 9 characters to avoid ambiguous decoding</li>
+                    <li><strong>Character Change Detection:</strong> Process runs when character changes or maximum count reached</li>
+                    <li><strong>Last Run Handling:</strong> Don't forget to process the final character run after the loop</li>
+                    <li><strong>Decodability:</strong> The 9-character limit ensures the encoded string can be unambiguously decoded</li>
+                </ul>
+            </div>
+
+            <div class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Why is the maximum run length limited to 9?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>To avoid ambiguous decoding. "12A" could be decoded as either 12 A's or "1" followed by "2A". Using maximum 9 ensures single-digit counts.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How does this handle special characters and numbers?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The algorithm treats all characters equally, including numbers, spaces, and special characters. Each unique character is encoded with its count.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What about case sensitivity?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The algorithm is case-sensitive. 'A' and 'a' are treated as different characters and will create separate runs.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can we optimize for strings with mostly unique characters?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The current approach is already optimal at O(n). For strings with mostly unique characters, the output will be longer than the input, which is expected behavior for run-length encoding.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How to decode a run-length encoded string?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>To decode, iterate through the encoded string in pairs: the first character is the count (single digit), the second is the character to repeat that many times.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="related-problems">
+                <h2>Related Problems</h2>
+                <div class="problem-links">
+                    <a href="first-non-repeating-character.html" class="problem-link">
+                        <h3>First Non-Repeating Character</h3>
+                        <p>Character frequency analysis and string processing</p>
+                    </a>
+                    <a href="caesar-cipher.html" class="problem-link">
+                        <h3>Caesar Cipher</h3>
+                        <p>String transformation and character manipulation</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

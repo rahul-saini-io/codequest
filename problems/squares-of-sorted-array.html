@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Squares of Sorted Array - Handle Negative Numbers Two Pointer Algorithm | Interview</title>
+    <meta name="description" content="Master Squares of Sorted Array with optimal two pointer technique. Handle negative numbers efficiently in O(n) time, O(1) space. Complete coding interview solution with examples in 5 languages.">
+    <meta name="keywords" content="sorted squares, squares of sorted array solution, handle negative numbers array, two pointer merge sorted squares, sorted array with negatives algorithm, negative positive array squares, merge technique array, two pointer optimization, array squares coding interview, sorted squares leetcode">
+    <meta property="og:title" content="Squares of Sorted Array - Two Pointer Technique">
+    <meta property="og:description" content="Complete solution for squares of sorted array with optimal two pointer approach">
+    <meta property="og:type" content="article">
+    <meta name="author" content="DSA Problem Bank">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://codequest.space/problems/squares-of-sorted-array.html">
+    <meta property="og:url" content="https://codequest.space/problems/squares-of-sorted-array.html">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../categories/arrays.html">Arrays</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Home</a> > <a href="../categories/arrays.html">Arrays</a> > <span>Squares of Sorted Array</span>
+        </div>
+    </div>
+
+    <main class="problem-content">
+        <article>
+            <header>
+                <h1>Squares of Sorted Array</h1>
+            </header>
+
+            <section class="problem-statement">
+                <h2>Problem Statement</h2>
+                <p>Given an integer array <code>nums</code> sorted in non-decreasing order, return an array of the squares of each number sorted in non-decreasing order.</p>
+                
+                <h3>Examples</h3>
+                <pre><code>Input: nums = [-4,-1,0,3,10]
+Output: [0,1,9,16,100]
+Explanation: After squaring, the array becomes [16,1,0,9,100].
+After sorting, it becomes [0,1,9,16,100].
+
+Input: nums = [-7,-3,2,3,11]
+Output: [4,9,9,49,121]</code></pre>
+                
+                <h3>Constraints</h3>
+                <ul>
+                    <li>1 ≤ nums.length ≤ 10⁴</li>
+                    <li>-10⁴ ≤ nums[i] ≤ 10⁴</li>
+                    <li>nums is sorted in non-decreasing order.</li>
+                </ul>
+            </section>
+
+            <section class="approach">
+                <h2>Approach 1: Square and Sort (Good)</h2>
+                <p>Square all elements and then sort the result. Simple but not optimal due to sorting overhead.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('sort-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('sort-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('sort-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('sort-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('sort-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="sort-cpp">
+                        <pre><code>vector&lt;int&gt; sortedSquares(vector&lt;int&gt;&amp; nums) {
+    vector&lt;int&gt; result;
+    
+    // Square all elements
+    for (int num : nums) {
+        result.push_back(num * num);
+    }
+    
+    // Sort the squared elements
+    sort(result.begin(), result.end());
+    
+    return result;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="sort-java">
+                        <pre><code>public int[] sortedSquares(int[] nums) {
+    int[] result = new int[nums.length];
+    
+    // Square all elements
+    for (int i = 0; i &lt; nums.length; i++) {
+        result[i] = nums[i] * nums[i];
+    }
+    
+    // Sort the squared elements
+    Arrays.sort(result);
+    
+    return result;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="sort-python">
+                        <pre><code>def sorted_squares(nums):
+    # Square all elements and sort
+    result = [num * num for num in nums]
+    result.sort()
+    return result</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="sort-golang">
+                        <pre><code>import "sort"
+
+func sortedSquares(nums []int) []int {
+    result := make([]int, len(nums))
+    
+    // Square all elements
+    for i, num := range nums {
+        result[i] = num * num
+    }
+    
+    // Sort the squared elements
+    sort.Ints(result)
+    
+    return result
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="sort-javascript">
+                        <pre><code>function sortedSquares(nums) {
+    // Square all elements and sort
+    const result = nums.map(num =&gt; num * num);
+    result.sort((a, b) =&gt; a - b);
+    return result;
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="approach">
+                <h2>Approach 2: Two Pointers (Optimal)</h2>
+                <p>Since the array is sorted, use two pointers to compare absolute values and build the result from the largest squares to smallest.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('twoptr-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('twoptr-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('twoptr-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('twoptr-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('twoptr-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="twoptr-cpp">
+                        <pre><code>vector&lt;int&gt; sortedSquares(vector&lt;int&gt;&amp; nums) {
+    int n = nums.size();
+    vector&lt;int&gt; result(n);
+    
+    // Two pointers at start and end
+    int i = 0, j = n - 1;
+    // Fill result array from last index to first
+    int k = n - 1;
+    
+    while (i &lt;= j) {
+        if (abs(nums[i]) &gt; abs(nums[j])) {
+            result[k] = nums[i] * nums[i];
+            i++;
+        } else {
+            result[k] = nums[j] * nums[j];
+            j--;
+        }
+        k--;
+    }
+    
+    return result;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="twoptr-java">
+                        <pre><code>public int[] sortedSquares(int[] nums) {
+    int n = nums.length;
+    int[] result = new int[n];
+    
+    // Two pointers at start and end
+    int i = 0, j = n - 1;
+    // Fill result array from last index to first
+    int k = n - 1;
+    
+    while (i &lt;= j) {
+        if (Math.abs(nums[i]) &gt; Math.abs(nums[j])) {
+            result[k] = nums[i] * nums[i];
+            i++;
+        } else {
+            result[k] = nums[j] * nums[j];
+            j--;
+        }
+        k--;
+    }
+    
+    return result;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="twoptr-python">
+                        <pre><code>def sorted_squares(nums):
+    # Sort inplace if not already (but problem guarantees sorted)
+    nums.sort()
+    
+    i, j = 0, len(nums) - 1
+    # Fill result array from last index to first
+    k = len(nums) - 1
+    
+    # Initialize result array
+    result = [0] * len(nums)
+    
+    while i &lt;= j:
+        if abs(nums[i]) &gt; abs(nums[j]):
+            result[k] = nums[i] * nums[i]
+            i += 1
+        else:
+            result[k] = nums[j] * nums[j]
+            j -= 1
+        k -= 1
+    
+    return result</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="twoptr-golang">
+                        <pre><code>func sortedSquares(nums []int) []int {
+    n := len(nums)
+    result := make([]int, n)
+    
+    // Two pointers at start and end
+    i, j := 0, n-1
+    // Fill result array from last index to first
+    k := n - 1
+    
+    for i &lt;= j {
+        absI := nums[i]
+        if absI &lt; 0 {
+            absI = -absI
+        }
+        absJ := nums[j]
+        if absJ &lt; 0 {
+            absJ = -absJ
+        }
+        
+        if absI &gt; absJ {
+            result[k] = nums[i] * nums[i]
+            i++
+        } else {
+            result[k] = nums[j] * nums[j]
+            j--
+        }
+        k--
+    }
+    
+    return result
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="twoptr-javascript">
+                        <pre><code>function sortedSquares(nums) {
+    const n = nums.length;
+    const result = new Array(n);
+    
+    // Two pointers at start and end
+    let i = 0, j = n - 1;
+    // Fill result array from last index to first
+    let k = n - 1;
+    
+    while (i &lt;= j) {
+        if (Math.abs(nums[i]) &gt; Math.abs(nums[j])) {
+            result[k] = nums[i] * nums[i];
+            i++;
+        } else {
+            result[k] = nums[j] * nums[j];
+            j--;
+        }
+        k--;
+    }
+    
+    return result;
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>Algorithm Explanation</h3>
+                <ol>
+                    <li><strong>Initialize pointers:</strong> Place left pointer at start (i=0), right pointer at end (j=n-1), and result index at last position (k=n-1).</li>
+                    <li><strong>Compare absolute values:</strong> Compare |nums[i]| and |nums[j]| to determine which will produce the larger square.</li>
+                    <li><strong>Place larger square:</strong> The larger absolute value gets squared and placed at result[k], then move the corresponding pointer and decrement k.</li>
+                    <li><strong>Continue until pointers meet:</strong> Process all elements by filling the result array from right to left with decreasing squares.</li>
+                    <li><strong>Key insight:</strong> Since we're building from largest to smallest squares, the final array will be sorted in ascending order.</li>
+                </ol>
+
+                <h3>Why This Works</h3>
+                <p>The key insight is that in a sorted array with potentially negative numbers, the largest squares will come from either:</p>
+                <ul>
+                    <li>The most negative number (leftmost)</li>
+                    <li>The largest positive number (rightmost)</li>
+                </ul>
+                <p>By comparing absolute values and filling from the end, we ensure the result is sorted.</p>
+
+                <h3>Example Walkthrough</h3>
+                <p>For nums = [-4, -1, 0, 3, 10]:</p>
+                <pre><code>Array: [-4, -1, 0, 3, 10]
+i = 0, j = 4, k = 4 (fill from end)
+result = [0, 0, 0, 0, 0]
+
+Step 1: abs(-4) = 4, abs(10) = 10
+  10 > 4 → result[4] = 10² = 100 → j-- → j = 3
+  result = [0, 0, 0, 0, 100]
+
+Step 2: abs(-4) = 4, abs(3) = 3
+  4 > 3 → result[3] = (-4)² = 16 → i++ → i = 1
+  result = [0, 0, 0, 16, 100]
+
+Step 3: abs(-1) = 1, abs(3) = 3
+  3 > 1 → result[2] = 3² = 9 → j-- → j = 2
+  result = [0, 0, 9, 16, 100]
+
+Step 4: abs(-1) = 1, abs(0) = 0
+  1 > 0 → result[1] = (-1)² = 1 → i++ → i = 2
+  result = [0, 1, 9, 16, 100]
+
+Step 5: i == j == 2
+  result[0] = 0² = 0 → k-- → k = 0
+  result = [0, 1, 9, 16, 100]
+
+Answer: [0, 1, 9, 16, 100] (sorted squares)</code></pre>
+            </section>
+
+            <section class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <table class="complexity-table">
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th>Time Complexity</th>
+                            <th>Space Complexity</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Square and Sort</td>
+                            <td>O(n log n)</td>
+                            <td>O(1)</td>
+                            <td>Sorting dominates the time complexity</td>
+                        </tr>
+                        <tr>
+                            <td>Two Pointers</td>
+                            <td>O(n)</td>
+                            <td>O(1)</td>
+                            <td>Single pass, constant extra space (excluding output)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Why do we fill the result array from right to left?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        We fill from right to left because we're always choosing the larger of the two absolute values. Since larger squares should come later in the sorted result, we place them at higher indices first, then work our way down to smaller squares.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What if the array has only positive numbers?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        If all numbers are positive, the right pointer (largest number) will always have the larger absolute value, so we'll essentially be copying squares from right to left. The algorithm still works correctly.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What if the array has only negative numbers?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        If all numbers are negative, the left pointer (most negative = largest absolute value) will always win the comparison, so we'll be copying squares from left to right. The algorithm handles this case correctly.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can we modify the input array in-place?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        While we could square elements in-place first, we'd still need extra space to rearrange them properly due to the two-pointer logic. The current approach with O(n) extra space for output is typically preferred and more intuitive.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How does this compare to using merge sort logic?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        We could split the array at zero, square both parts, reverse the negative part, then merge like in merge sort. However, the two-pointer approach is simpler, more intuitive, and handles edge cases (no negatives, no positives) seamlessly without extra logic.
+                    </div>
+                </div>
+            </section>
+
+            <section class="related-problems">
+                <h3>Related Problems</h3>
+                <ul>
+                    <li><a href="../problems/two-sum-sorted.html">Two Sum II - Sorted Array</a> - Another two-pointer problem</li>
+                    <li><a href="../problems/valid-subsequence.html">Valid Subsequence</a> - Two-pointer technique</li>
+                    <li>Merge Sorted Array (Coming Soon) - Similar merging concept</li>
+                    <li>Sort Colors (Coming Soon) - In-place sorting with pointers</li>
+                    <li>Container With Most Water (Coming Soon) - Two-pointer optimization</li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

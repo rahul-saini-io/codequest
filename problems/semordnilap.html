@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semordnilap Algorithm - Find Reverse Word Pairs | Coding Interview</title>
+    <meta name="description" content="Master Semordnilap algorithm using string reversal and set operations. Learn to find word pairs that are reverses of each other, hash set optimization, and string manipulation. Complete coding interview preparation with examples in C++, Java, Python, Go, JavaScript.">
+    <meta name="keywords" content="semordnilap, reverse word pairs, string reversal algorithm, word pair detection, hash set string operations, palindrome pairs, reverse string pairs, string manipulation coding interview, word anagram detection, reverse pair algorithm">
+    <meta property="og:title" content="Semordnilap Algorithm - Find Reverse Word Pairs">
+    <meta property="og:description" content="Master Semordnilap algorithm with optimal hash set solution. Complete coding interview guide with reverse word pair examples in 5 programming languages.">
+    <meta property="og:type" content="article">
+    <meta name="author" content="DSA Problem Bank">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://codequest.space/problems/semordnilap.html">
+    <meta property="og:url" content="https://codequest.space/problems/semordnilap.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Semordnilap Algorithm - Reverse Word Pairs Detection">
+    <meta name="twitter:description" content="Learn Semordnilap algorithm with optimal set-based solution. Complete with word pair detection examples and complexity analysis.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Semordnilap Algorithm - Find Reverse Word Pairs",
+        "description": "Master Semordnilap algorithm using string reversal and set operations for finding word pairs that are reverses of each other with hash set optimization.",
+        "author": {
+            "@type": "Organization",
+            "name": "DSA Problem Bank"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "DSA Problem Bank"
+        },
+        "datePublished": "2024-08-11",
+        "dateModified": "2024-08-11",
+        "programmingLanguage": ["C++", "Java", "Python", "Go", "JavaScript"],
+        "articleSection": "String Algorithms",
+        "difficulty": "Easy",
+        "timeComplexity": "O(n*m)",
+        "spaceComplexity": "O(n*m)"
+    }
+    </script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html#categories">Categories</a>
+                    <a href="../categories/strings.html">Strings</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="problem-header">
+                <div class="breadcrumb">
+                    <a href="../index.html">Home</a> > 
+                    <a href="../categories/strings.html">Strings</a> > 
+                    <span>Semordnilap</span>
+                </div>
+                <h1>Semordnilap Algorithm</h1>
+                <div class="problem-meta">
+                    <span class="difficulty easy">Easy</span>
+                    <span class="category">String Pairs</span>
+                    <span class="technique">Hash Set</span>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Problem Statement</h2>
+                <p>Write a function that takes in a list of unique strings and returns a list of semordnilap pairs.</p>
+                <p>A semordnilap pair is defined as a set of different strings where the reverse of one word is the same as the forward version of the other. For example, the words "diaper" and "repaid" are a semordnilap pair, as are the words "palindromes" and "semordnilap".</p>
+                <p>The order of the returned pairs and the order of the strings within each pair does not matter.</p>
+
+                <div class="example">
+                    <h3>Examples</h3>
+                    <div class="example-item">
+                        <strong>Input:</strong> ["abc", "cba", "aaa", "xyz"]<br>
+                        <strong>Output:</strong> [["abc", "cba"]]<br>
+                        <strong>Explanation:</strong> "abc" reversed is "cba", and they are different strings
+                    </div>
+                    <div class="example-item">
+                        <strong>Input:</strong> ["diaper", "repaid", "hello", "world"]<br>
+                        <strong>Output:</strong> [["diaper", "repaid"]]<br>
+                        <strong>Explanation:</strong> "diaper" reversed is "repaid"
+                    </div>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Example Walkthrough</h2>
+                <div class="walkthrough">
+                    <h3>Input: ["abc", "cba", "aaa", "xyz"]</h3>
+                    
+                    <div class="step">
+                        <h4>Step 1: Initialize data structures</h4>
+                        <p><strong>array_set:</strong> {"abc", "cba", "aaa", "xyz"} (for O(1) lookup)</p>
+                        <p><strong>result:</strong> [] (to store semordnilap pairs)</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 2: Process "abc"</h4>
+                        <p><strong>word:</strong> "abc"</p>
+                        <p><strong>reversed:</strong> "cba"</p>
+                        <p><strong>Check conditions:</strong></p>
+                        <ul>
+                            <li>Is "cba" in array_set? ✓ Yes</li>
+                            <li>Is "cba" != "abc"? ✓ Yes (different strings)</li>
+                        </ul>
+                        <p><strong>Action:</strong> Add ["abc", "cba"] to result</p>
+                        <p><strong>Remove from set:</strong> Remove "abc" and "cba" to avoid duplicates</p>
+                        <p><strong>Updated set:</strong> {"aaa", "xyz"}</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 3: Process "cba" (already removed)</h4>
+                        <p><strong>Skip:</strong> "cba" is no longer in the set (removed in previous step)</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 4: Process "aaa"</h4>
+                        <p><strong>word:</strong> "aaa"</p>
+                        <p><strong>reversed:</strong> "aaa"</p>
+                        <p><strong>Check conditions:</strong></p>
+                        <ul>
+                            <li>Is "aaa" in array_set? ✓ Yes</li>
+                            <li>Is "aaa" != "aaa"? ✗ No (same string)</li>
+                        </ul>
+                        <p><strong>Action:</strong> Skip (palindrome, not semordnilap)</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 5: Process "xyz"</h4>
+                        <p><strong>word:</strong> "xyz"</p>
+                        <p><strong>reversed:</strong> "zyx"</p>
+                        <p><strong>Check conditions:</strong></p>
+                        <ul>
+                            <li>Is "zyx" in array_set? ✗ No</li>
+                        </ul>
+                        <p><strong>Action:</strong> Skip (no reverse pair found)</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Result</h4>
+                        <p><strong>Final result:</strong> [["abc", "cba"]]</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Solutions</h2>
+                
+                <div class="approach">
+                    <h3>Approach: Hash Set with String Reversal</h3>
+                    <p><strong>Intuition:</strong> For each word, check if its reverse exists in the array and is different from the word itself. Use a set for O(1) lookup and remove processed words to avoid duplicate pairs.</p>
+                    
+                    <div class="code-container">
+                        <div class="code-tabs">
+                            <button class="tab-button active" data-lang="python">Python</button>
+                            <button class="tab-button" data-lang="cpp">C++</button>
+                            <button class="tab-button" data-lang="java">Java</button>
+                            <button class="tab-button" data-lang="go">Go</button>
+                            <button class="tab-button" data-lang="javascript">JavaScript</button>
+                        </div>
+
+                        <div id="python" class="code-tab active">
+<pre><code>def semordnilap(array):
+    """
+    Find semordnilap pairs - words that are reverses of each other
+    Time Complexity: O(n*m) where n is number of words, m is average word length
+    Space Complexity: O(n*m) for storing the set and result
+    """
+    array_set = set(array)
+    result = []
+    
+    for word in array:
+        # Skip if word was already processed as part of a pair
+        if word not in array_set:
+            continue
+            
+        reversed_word = word[::-1]
+        
+        # Check if reverse exists and is different from original
+        if reversed_word in array_set and reversed_word != word:
+            result.append([word, reversed_word])
+            # Remove both words to avoid duplicate pairs
+            array_set.remove(word)
+            array_set.remove(reversed_word)
+    
+    return result
+
+# Test cases
+print(semordnilap(["abc", "cba", "aaa", "xyz"]))  # [["abc", "cba"]]
+print(semordnilap(["diaper", "repaid", "hello"]))  # [["diaper", "repaid"]]
+print(semordnilap(["aaa", "bbb"]))  # []
+</code></pre>
+                        </div>
+
+                        <div id="cpp" class="code-tab">
+<pre><code>#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;unordered_set&gt;
+#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+using namespace std;
+
+vector&lt;vector&lt;string&gt;&gt; semordnilap(vector&lt;string&gt; words) {
+    unordered_set&lt;string&gt; wordSet(words.begin(), words.end());
+    vector&lt;vector&lt;string&gt;&gt; result;
+    
+    for (const string& word : words) {
+        // Skip if word was already processed as part of a pair
+        if (wordSet.find(word) == wordSet.end()) {
+            continue;
+        }
+        
+        string reversed_word = word;
+        reverse(reversed_word.begin(), reversed_word.end());
+        
+        // Check if reverse exists and is different from original
+        if (wordSet.find(reversed_word) != wordSet.end() && reversed_word != word) {
+            result.push_back({word, reversed_word});
+            // Remove both words to avoid duplicate pairs
+            wordSet.erase(word);
+            wordSet.erase(reversed_word);
+        }
+    }
+    
+    return result;
+}
+
+int main() {
+    vector&lt;string&gt; words1 = {"abc", "cba", "aaa", "xyz"};
+    auto result1 = semordnilap(words1);
+    for (const auto& pair : result1) {
+        cout &lt;&lt; "[" &lt;&lt; pair[0] &lt;&lt; ", " &lt;&lt; pair[1] &lt;&lt; "] ";
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}
+</code></pre>
+                        </div>
+
+                        <div id="java" class="code-tab">
+<pre><code>import java.util.*;
+
+public class Semordnilap {
+    public static List&lt;List&lt;String&gt;&gt; semordnilap(String[] words) {
+        Set&lt;String&gt; wordSet = new HashSet&lt;&gt;(Arrays.asList(words));
+        List&lt;List&lt;String&gt;&gt; result = new ArrayList&lt;&gt;();
+        
+        for (String word : words) {
+            // Skip if word was already processed as part of a pair
+            if (!wordSet.contains(word)) {
+                continue;
+            }
+            
+            String reversedWord = new StringBuilder(word).reverse().toString();
+            
+            // Check if reverse exists and is different from original
+            if (wordSet.contains(reversedWord) && !reversedWord.equals(word)) {
+                result.add(Arrays.asList(word, reversedWord));
+                // Remove both words to avoid duplicate pairs
+                wordSet.remove(word);
+                wordSet.remove(reversedWord);
+            }
+        }
+        
+        return result;
+    }
+    
+    public static void main(String[] args) {
+        String[] words1 = {"abc", "cba", "aaa", "xyz"};
+        System.out.println(semordnilap(words1));  // [[abc, cba]]
+    }
+}
+</code></pre>
+                        </div>
+
+                        <div id="go" class="code-tab">
+<pre><code>package main
+
+import "fmt"
+
+func reverseString(s string) string {
+    runes := []rune(s)
+    for i, j := 0, len(runes)-1; i < j; i, j = i+1, j-1 {
+        runes[i], runes[j] = runes[j], runes[i]
+    }
+    return string(runes)
+}
+
+func semordnilap(words []string) [][]string {
+    wordSet := make(map[string]bool)
+    for _, word := range words {
+        wordSet[word] = true
+    }
+    
+    result := [][]string{}
+    
+    for _, word := range words {
+        // Skip if word was already processed as part of a pair
+        if !wordSet[word] {
+            continue
+        }
+        
+        reversedWord := reverseString(word)
+        
+        // Check if reverse exists and is different from original
+        if wordSet[reversedWord] && reversedWord != word {
+            result = append(result, []string{word, reversedWord})
+            // Remove both words to avoid duplicate pairs
+            delete(wordSet, word)
+            delete(wordSet, reversedWord)
+        }
+    }
+    
+    return result
+}
+
+func main() {
+    words1 := []string{"abc", "cba", "aaa", "xyz"}
+    fmt.Println(semordnilap(words1))  // [[abc cba]]
+}
+</code></pre>
+                        </div>
+
+                        <div id="javascript" class="code-tab">
+<pre><code>function semordnilap(words) {
+    const wordSet = new Set(words);
+    const result = [];
+    
+    for (const word of words) {
+        // Skip if word was already processed as part of a pair
+        if (!wordSet.has(word)) {
+            continue;
+        }
+        
+        const reversedWord = word.split('').reverse().join('');
+        
+        // Check if reverse exists and is different from original
+        if (wordSet.has(reversedWord) && reversedWord !== word) {
+            result.push([word, reversedWord]);
+            // Remove both words to avoid duplicate pairs
+            wordSet.delete(word);
+            wordSet.delete(reversedWord);
+        }
+    }
+    
+    return result;
+}
+
+// Test cases
+console.log(semordnilap(["abc", "cba", "aaa", "xyz"]));  // [["abc", "cba"]]
+console.log(semordnilap(["diaper", "repaid", "hello"]));  // [["diaper", "repaid"]]
+</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <div class="complexity-item">
+                    <h3>Time Complexity: O(n × m)</h3>
+                    <p>Where n is the number of words and m is the average length of each word. We iterate through all words once, and for each word, we reverse it which takes O(m) time.</p>
+                </div>
+                <div class="complexity-item">
+                    <h3>Space Complexity: O(n × m)</h3>
+                    <p>For storing the hash set of words and the result array. In the worst case, we store all words and their pairs.</p>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Key Insights</h2>
+                <ul>
+                    <li><strong>Set-based Lookup:</strong> Use hash set for O(1) lookup to check if reverse exists</li>
+                    <li><strong>Duplicate Prevention:</strong> Remove processed words from set to avoid counting pairs twice</li>
+                    <li><strong>Palindrome Exclusion:</strong> Check that reversed word is different from original (excludes palindromes)</li>
+                    <li><strong>Order Independence:</strong> The algorithm finds all valid pairs regardless of input order</li>
+                </ul>
+            </div>
+
+            <div class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Why are palindromes excluded from semordnilap pairs?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>By definition, semordnilap pairs must be different words. A palindrome is the same when reversed, so it can't form a pair with itself.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What if the array contains duplicate words?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The problem states the input contains unique strings. If duplicates were allowed, we'd need to handle them by tracking counts or processing all occurrences.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can we optimize for very long words?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>String reversal is O(m) and unavoidable. For very long words, we could potentially optimize by comparing characters from both ends without creating the full reversed string.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What's the origin of the term "semordnilap"?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>"Semordnilap" is "palindromes" spelled backwards! It's a term coined to describe words that form different valid words when reversed, as opposed to palindromes which read the same forwards and backwards.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How to handle case sensitivity?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The current solution is case-sensitive. For case-insensitive matching, convert all words to lowercase before processing, but preserve original case in the result.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="related-problems">
+                <h2>Related Problems</h2>
+                <div class="problem-links">
+                    <a href="palindrome-check.html" class="problem-link">
+                        <h3>Palindrome Check</h3>
+                        <p>String reversal and comparison techniques</p>
+                    </a>
+                    <a href="common-characters.html" class="problem-link">
+                        <h3>Common Characters</h3>
+                        <p>Set operations and multi-string analysis</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

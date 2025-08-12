@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palindrome Check Algorithm - Two Pointer String Validation | Coding Interview</title>
+    <meta name="description" content="Master Palindrome Check algorithm using two pointer technique. Learn string reversal, character comparison, and efficient palindrome validation. Complete coding interview preparation with examples in C++, Java, Python, Go, JavaScript.">
+    <meta name="keywords" content="palindrome check, two pointer technique, string validation, palindrome algorithm, string reversal, character comparison, symmetric string, string problems coding interview, palindrome detection, efficient string validation, two pointer string problems">
+    <meta property="og:title" content="Palindrome Check Algorithm - Two Pointer String Validation">
+    <meta property="og:description" content="Master Palindrome Check with optimal two pointer solution. Complete coding interview guide with string validation examples in 5 programming languages.">
+    <meta property="og:type" content="article">
+    <meta name="author" content="DSA Problem Bank">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://codequest.space/problems/palindrome-check.html">
+    <meta property="og:url" content="https://codequest.space/problems/palindrome-check.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Palindrome Check Algorithm - Two Pointer Technique">
+    <meta name="twitter:description" content="Learn Palindrome Check algorithm with optimal two pointer solution. Complete with string validation examples and complexity analysis.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Palindrome Check Algorithm - Two Pointer String Validation",
+        "description": "Master Palindrome Check algorithm using two pointer technique for efficient string validation and character comparison.",
+        "author": {
+            "@type": "Organization",
+            "name": "DSA Problem Bank"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "DSA Problem Bank"
+        },
+        "datePublished": "2024-08-11",
+        "dateModified": "2024-08-11",
+        "programmingLanguage": ["C++", "Java", "Python", "Go", "JavaScript"],
+        "articleSection": "String Algorithms",
+        "difficulty": "Easy",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(1)"
+    }
+    </script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html#categories">Categories</a>
+                    <a href="../categories/strings.html">Strings</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="problem-header">
+                <div class="breadcrumb">
+                    <a href="../index.html">Home</a> > 
+                    <a href="../categories/strings.html">Strings</a> > 
+                    <span>Palindrome Check</span>
+                </div>
+                <h1>Palindrome Check Algorithm</h1>
+                <div class="problem-meta">
+                    <span class="difficulty easy">Easy</span>
+                    <span class="category">String Validation</span>
+                    <span class="technique">Two Pointers</span>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Problem Statement</h2>
+                <p>Write a function that takes in a non-empty string and returns a boolean representing whether the string is a palindrome.</p>
+                <p>A palindrome is defined as a string that's written the same forward and backward. Note that single-character strings are palindromes.</p>
+
+                <div class="example">
+                    <h3>Examples</h3>
+                    <div class="example-item">
+                        <strong>Input:</strong> "nitin"<br>
+                        <strong>Output:</strong> true<br>
+                        <strong>Explanation:</strong> "nitin" reads the same forward and backward
+                    </div>
+                    <div class="example-item">
+                        <strong>Input:</strong> "hello"<br>
+                        <strong>Output:</strong> false<br>
+                        <strong>Explanation:</strong> "hello" reversed is "olleh", which is different
+                    </div>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Example Walkthrough</h2>
+                <div class="walkthrough">
+                    <h3>Input: "nitin"</h3>
+                    
+                    <div class="step">
+                        <h4>Step 1: Initialize pointers</h4>
+                        <p><strong>Left pointer (i):</strong> 0 (pointing to 'n')</p>
+                        <p><strong>Right pointer (j):</strong> 4 (pointing to 'n')</p>
+                        <p><strong>String visualization:</strong> n i t i n</p>
+                        <p><strong>Indices:</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 1 2 3 4</p>
+                        <p><strong>Pointers:</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↑ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↑</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 2: Compare characters at positions 0 and 4</h4>
+                        <p><strong>s[0] = 'n', s[4] = 'n':</strong> Characters match ✓</p>
+                        <p><strong>Move pointers:</strong> i = 1, j = 3</p>
+                        <p><strong>String visualization:</strong> n i t i n</p>
+                        <p><strong>Pointers:</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↑ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↑</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 3: Compare characters at positions 1 and 3</h4>
+                        <p><strong>s[1] = 'i', s[3] = 'i':</strong> Characters match ✓</p>
+                        <p><strong>Move pointers:</strong> i = 2, j = 2</p>
+                        <p><strong>String visualization:</strong> n i t i n</p>
+                        <p><strong>Pointers:</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↑</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 4: Pointers meet (i >= j)</h4>
+                        <p><strong>Loop condition:</strong> i >= j (2 >= 2), so exit loop</p>
+                        <p><strong>All character pairs matched:</strong> Return true</p>
+                        <p><strong>Result:</strong> "nitin" is a palindrome ✓</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Solutions</h2>
+                
+                <div class="approach">
+                    <h3>Approach: Two Pointer Technique</h3>
+                    <p><strong>Intuition:</strong> Use two pointers starting from both ends of the string and move them towards the center, comparing characters at each step. If all pairs match, the string is a palindrome.</p>
+                    
+                    <div class="code-container">
+                        <div class="code-tabs">
+                            <button class="tab-button active" data-lang="python">Python</button>
+                            <button class="tab-button" data-lang="cpp">C++</button>
+                            <button class="tab-button" data-lang="java">Java</button>
+                            <button class="tab-button" data-lang="go">Go</button>
+                            <button class="tab-button" data-lang="javascript">JavaScript</button>
+                        </div>
+
+                        <div id="python" class="code-tab active">
+<pre><code>def check_palindrome(s):
+    # Initialize two pointers
+    i, j = 0, len(s) - 1
+    
+    # Compare characters from both ends moving inward
+    while i < j:
+        if s[i] != s[j]:
+            return False
+        i += 1
+        j -= 1
+    
+    return True
+
+# Test cases
+print(check_palindrome("nitin"))     # True
+print(check_palindrome("hello"))     # False
+print(check_palindrome("a"))         # True
+print(check_palindrome("racecar"))   # True
+</code></pre>
+                        </div>
+
+                        <div id="cpp" class="code-tab">
+<pre><code>#include &lt;string&gt;
+#include &lt;iostream&gt;
+using namespace std;
+
+bool checkPalindrome(string s) {
+    int i = 0, j = s.length() - 1;
+    
+    while (i < j) {
+        if (s[i] != s[j]) {
+            return false;
+        }
+        i++;
+        j--;
+    }
+    
+    return true;
+}
+
+int main() {
+    cout &lt;&lt; checkPalindrome("nitin") &lt;&lt; endl;     // 1 (true)
+    cout &lt;&lt; checkPalindrome("hello") &lt;&lt; endl;     // 0 (false)
+    cout &lt;&lt; checkPalindrome("racecar") &lt;&lt; endl;   // 1 (true)
+    return 0;
+}
+</code></pre>
+                        </div>
+
+                        <div id="java" class="code-tab">
+<pre><code>public class PalindromeCheck {
+    public static boolean checkPalindrome(String s) {
+        int i = 0, j = s.length() - 1;
+        
+        while (i < j) {
+            if (s.charAt(i) != s.charAt(j)) {
+                return false;
+            }
+            i++;
+            j--;
+        }
+        
+        return true;
+    }
+    
+    public static void main(String[] args) {
+        System.out.println(checkPalindrome("nitin"));     // true
+        System.out.println(checkPalindrome("hello"));     // false
+        System.out.println(checkPalindrome("racecar"));   // true
+    }
+}
+</code></pre>
+                        </div>
+
+                        <div id="go" class="code-tab">
+<pre><code>package main
+
+import "fmt"
+
+func checkPalindrome(s string) bool {
+    i, j := 0, len(s)-1
+    
+    for i < j {
+        if s[i] != s[j] {
+            return false
+        }
+        i++
+        j--
+    }
+    
+    return true
+}
+
+func main() {
+    fmt.Println(checkPalindrome("nitin"))     // true
+    fmt.Println(checkPalindrome("hello"))     // false
+    fmt.Println(checkPalindrome("racecar"))   // true
+}
+</code></pre>
+                        </div>
+
+                        <div id="javascript" class="code-tab">
+<pre><code>function checkPalindrome(s) {
+    let i = 0, j = s.length - 1;
+    
+    while (i < j) {
+        if (s[i] !== s[j]) {
+            return false;
+        }
+        i++;
+        j--;
+    }
+    
+    return true;
+}
+
+// Test cases
+console.log(checkPalindrome("nitin"));     // true
+console.log(checkPalindrome("hello"));     // false
+console.log(checkPalindrome("racecar"));   // true
+</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <div class="complexity-item">
+                    <h3>Time Complexity: O(n)</h3>
+                    <p>Where n is the length of the string. We examine each character at most once, comparing up to n/2 pairs.</p>
+                </div>
+                <div class="complexity-item">
+                    <h3>Space Complexity: O(1)</h3>
+                    <p>We only use a constant amount of extra space for the two pointer variables.</p>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Key Insights</h2>
+                <ul>
+                    <li><strong>Two Pointer Efficiency:</strong> Only need to check half the string by comparing from both ends</li>
+                    <li><strong>Early Termination:</strong> Return false immediately when first mismatch is found</li>
+                    <li><strong>Boundary Condition:</strong> Loop continues while i < j, automatically handles odd/even length strings</li>
+                    <li><strong>Single Characters:</strong> Automatically return true for single characters since loop never executes</li>
+                </ul>
+            </div>
+
+            <div class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What about case-sensitive palindromes?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>This solution is case-sensitive. For case-insensitive checking, convert the string to lowercase first: s.toLowerCase() or s.lower().</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How to handle spaces and punctuation?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>For real-world palindromes like "A man, a plan, a canal: Panama", first remove non-alphanumeric characters and convert to lowercase before checking.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can we use recursion for this problem?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, but recursion would have O(n) space complexity due to call stack. The iterative two-pointer approach is more space-efficient.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What's the difference between this and string reversal method?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Reversing the string and comparing takes O(n) extra space and always processes the entire string. Two pointers use O(1) space and can exit early on first mismatch.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How does this work for empty strings?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The problem states "non-empty string", but if empty string is allowed, it should return true as an empty string is technically a palindrome.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="related-problems">
+                <h2>Related Problems</h2>
+                <div class="problem-links">
+                    <a href="caesar-cipher.html" class="problem-link">
+                        <h3>Caesar Cipher</h3>
+                        <p>String character manipulation and transformation</p>
+                    </a>
+                    <a href="first-non-repeating-character.html" class="problem-link">
+                        <h3>First Non-Repeating Character</h3>
+                        <p>String traversal and character frequency analysis</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

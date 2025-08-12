@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transpose Matrix Algorithm - 2D Array Row Column Swap Implementation | Linear Algebra</title>
+    <meta name="description" content="Master Matrix Transpose algorithm with optimal 2D array implementation. Learn row-column swapping, in-place transpose for square matrices. Complete with examples in C++, Java, Python, Go, JavaScript.">
+    <meta name="keywords" content="matrix transpose, transpose matrix algorithm solution, 2d array transpose implementation, matrix row column swap, transpose rectangular matrix, linear algebra matrix, array manipulation transpose, matrix operations coding, transpose matrix in place, 2d array manipulation">
+    <meta property="og:title" content="Transpose Matrix - Array Manipulation">
+    <meta property="og:description" content="Complete matrix transpose solution with optimal space complexity">
+    <meta property="og:type" content="article">
+    <meta name="author" content="DSA Problem Bank">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://codequest.space/problems/transpose-matrix.html">
+    <meta property="og:url" content="https://codequest.space/problems/transpose-matrix.html">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../categories/arrays.html">Arrays</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Home</a> > <a href="../categories/arrays.html">Arrays</a> > <span>Transpose Matrix</span>
+        </div>
+    </div>
+
+    <main class="problem-content">
+        <article>
+            <header>
+                <h1>Transpose Matrix</h1>
+            </header>
+
+            <section class="problem-statement">
+                <h2>Problem Statement</h2>
+                <p>Given a 2D integer array <code>matrix</code>, return the transpose of <code>matrix</code>.</p>
+                <p>The transpose of a matrix is the matrix flipped over its main diagonal, switching the row and column indices of the matrix.</p>
+                
+                <h3>Examples</h3>
+                <pre><code>Input: matrix = [[1,2,3],[4,5,6],[7,8,9]]
+Output: [[1,4,7],[2,5,8],[3,6,9]]
+
+Input: matrix = [[1,2,3],[4,5,6]]
+Output: [[1,4],[2,5],[3,6]]</code></pre>
+                
+                <h3>Visual Representation</h3>
+                <pre><code>Original:     Transpose:
+[1, 4]        [1, 2, 3]
+[2, 5]   →    [4, 5, 6]
+[3, 6]</code></pre>
+            </section>
+
+            <section class="approach">
+                <h2>Approach: Create New Matrix</h2>
+                <p>Create a new matrix with swapped dimensions and copy elements from position [i][j] to [j][i].</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('transpose-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('transpose-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('transpose-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('transpose-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('transpose-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="transpose-cpp">
+                        <pre><code>vector&lt;vector&lt;int&gt;&gt; transpose(vector&lt;vector&lt;int&gt;&gt;&amp; matrix) {
+    int rows = matrix.size();
+    int cols = matrix[0].size();
+    
+    // Create result matrix with swapped dimensions
+    vector&lt;vector&lt;int&gt;&gt; result(cols, vector&lt;int&gt;(rows));
+    
+    // Copy elements with swapped indices
+    for (int i = 0; i &lt; rows; i++) {
+        for (int j = 0; j &lt; cols; j++) {
+            result[j][i] = matrix[i][j];
+        }
+    }
+    
+    return result;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="transpose-java">
+                        <pre><code>public int[][] transpose(int[][] matrix) {
+    int rows = matrix.length;
+    int cols = matrix[0].length;
+    
+    // Create result matrix with swapped dimensions
+    int[][] result = new int[cols][rows];
+    
+    // Copy elements with swapped indices
+    for (int i = 0; i &lt; rows; i++) {
+        for (int j = 0; j &lt; cols; j++) {
+            result[j][i] = matrix[i][j];
+        }
+    }
+    
+    return result;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="transpose-python">
+                        <pre><code>def transpose(matrix):
+    rows = len(matrix)
+    cols = len(matrix[0])
+    
+    # Create result matrix with swapped dimensions
+    result = [[0] * rows for _ in range(cols)]
+    
+    # Copy elements with swapped indices
+    for i in range(rows):
+        for j in range(cols):
+            result[j][i] = matrix[i][j]
+    
+    return result</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="transpose-golang">
+                        <pre><code>func transpose(matrix [][]int) [][]int {
+    rows := len(matrix)
+    cols := len(matrix[0])
+    
+    // Create result matrix with swapped dimensions
+    result := make([][]int, cols)
+    for i := range result {
+        result[i] = make([]int, rows)
+    }
+    
+    // Copy elements with swapped indices
+    for i := 0; i &lt; rows; i++ {
+        for j := 0; j &lt; cols; j++ {
+            result[j][i] = matrix[i][j]
+        }
+    }
+    
+    return result
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="transpose-javascript">
+                        <pre><code>function transpose(matrix) {
+    const rows = matrix.length;
+    const cols = matrix[0].length;
+    
+    // Create result matrix with swapped dimensions
+    const result = Array(cols).fill().map(() =&gt; Array(rows).fill(0));
+    
+    // Copy elements with swapped indices
+    for (let i = 0; i &lt; rows; i++) {
+        for (let j = 0; j &lt; cols; j++) {
+            result[j][i] = matrix[i][j];
+        }
+    }
+    
+    return result;
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>Algorithm Explanation</h3>
+                <ol>
+                    <li><strong>Get dimensions:</strong> Determine rows and columns of the input matrix.</li>
+                    <li><strong>Create result matrix:</strong> Initialize new matrix with dimensions [cols × rows] (swapped).</li>
+                    <li><strong>Copy with swap:</strong> For each element at position [i][j], place it at position [j][i] in the result.</li>
+                    <li><strong>Return result:</strong> The new matrix is the transpose of the original.</li>
+                </ol>
+
+                <h3>Key Insights</h3>
+                <ul>
+                    <li><strong>Dimension swap:</strong> A matrix of size m×n becomes n×m after transpose.</li>
+                    <li><strong>Index mapping:</strong> Element at (i,j) moves to position (j,i).</li>
+                    <li><strong>Diagonal elements:</strong> In square matrices, diagonal elements stay in place.</li>
+                </ul>
+
+                <h3>Example Walkthrough</h3>
+                <p>For matrix = [[1, 4], [2, 5], [3, 6]]:</p>
+                <pre><code>Original matrix (3×2):
+[1, 4]
+[2, 5] 
+[3, 6]
+
+rows = 3, cols = 2
+result = create 2×3 matrix = [[0, 0, 0], [0, 0, 0]]
+
+Step-by-step element copying:
+i=0, j=0: result[0][0] = matrix[0][0] = 1
+i=0, j=1: result[1][0] = matrix[0][1] = 4  
+i=1, j=0: result[0][1] = matrix[1][0] = 2
+i=1, j=1: result[1][1] = matrix[1][1] = 5
+i=2, j=0: result[0][2] = matrix[2][0] = 3
+i=2, j=1: result[1][2] = matrix[2][1] = 6
+
+Transposed matrix (2×3):
+[1, 2, 3]
+[4, 5, 6]
+
+Verification: Rows became columns, columns became rows ✓</code></pre>
+            </section>
+
+            <section class="approach">
+                <h2>Alternative: In-Place Transpose (Square Matrices Only)</h2>
+                <p>For square matrices, we can transpose in-place by swapping elements across the main diagonal.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('inplace-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('inplace-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('inplace-java')">Java</button>
+                    </div>
+                    
+                    <div class="code-block active" id="inplace-python">
+                        <pre><code>def transpose_inplace(matrix):
+    """Only works for square matrices"""
+    n = len(matrix)
+    
+    # Swap elements across the main diagonal
+    for i in range(n):
+        for j in range(i + 1, n):  # Start from i+1 to avoid double swap
+            matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]
+    
+    return matrix</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="inplace-cpp">
+                        <pre><code>void transposeInPlace(vector&lt;vector&lt;int&gt;&gt;&amp; matrix) {
+    int n = matrix.size();
+    
+    // Swap elements across the main diagonal
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = i + 1; j &lt; n; j++) {  // Start from i+1
+            swap(matrix[i][j], matrix[j][i]);
+        }
+    }
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="inplace-java">
+                        <pre><code>public void transposeInPlace(int[][] matrix) {
+    int n = matrix.length;
+    
+    // Swap elements across the main diagonal
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = i + 1; j &lt; n; j++) {  // Start from i+1
+            int temp = matrix[i][j];
+            matrix[i][j] = matrix[j][i];
+            matrix[j][i] = temp;
+        }
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <table class="complexity-table">
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th>Time Complexity</th>
+                            <th>Space Complexity</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>New Matrix</td>
+                            <td>O(m × n)</td>
+                            <td>O(m × n)</td>
+                            <td>Works for any dimensions, creates new matrix</td>
+                        </tr>
+                        <tr>
+                            <td>In-Place (Square only)</td>
+                            <td>O(n²)</td>
+                            <td>O(1)</td>
+                            <td>Only for square matrices, modifies input</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><strong>Note:</strong> m = number of rows, n = number of columns</p>
+            </section>
+
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What's the difference between transpose and rotation?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Transpose flips the matrix over its main diagonal (row ↔ column). Rotation turns the matrix by 90°, 180°, or 270°. A 90° clockwise rotation can be achieved by transposing then reversing each row.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can we transpose rectangular matrices in-place?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        No, rectangular matrices cannot be transposed in-place because the dimensions change. A 3×2 matrix becomes 2×3, requiring different memory layout. We must create a new matrix with swapped dimensions.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What happens to diagonal elements in transpose?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Diagonal elements (where i == j) remain in the same position because swapping [i][i] with [i][i] doesn't change anything. Only off-diagonal elements move during transpose.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is transpose operation reversible?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! The transpose of a transpose returns the original matrix: (A^T)^T = A. This is because flipping rows and columns twice returns to the original arrangement.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What are practical applications of matrix transpose?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Matrix transpose is used in linear algebra, machine learning (feature matrix manipulation), computer graphics (transformation matrices), image processing (90° rotations), and data analysis (switching rows/columns in datasets).
+                    </div>
+                </div>
+            </section>
+
+            <section class="related-problems">
+                <h3>Related Problems</h3>
+                <ul>
+                    <li><a href="../problems/squares-of-sorted-array.html">Squares of Sorted Array</a> - Array manipulation</li>
+                    <li>Rotate Image (Coming Soon) - 90° matrix rotation</li>
+                    <li>Spiral Matrix (Coming Soon) - Matrix traversal patterns</li>
+                    <li>Set Matrix Zeroes (Coming Soon) - Matrix modification</li>
+                    <li>Search 2D Matrix (Coming Soon) - Searching in matrices</li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

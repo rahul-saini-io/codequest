@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Non-Repeating Character Algorithm - Hash Table Frequency Count | Coding Interview</title>
+    <meta name="description" content="Master First Non-Repeating Character algorithm using hash table frequency counting. Learn character frequency analysis, string traversal, and optimal character detection. Complete coding interview preparation with examples in C++, Java, Python, Go, JavaScript.">
+    <meta name="keywords" content="first non repeating character, hash table frequency, character frequency count, string traversal, unique character detection, hash map character count, string problems coding interview, character frequency analysis, non duplicate character, first unique character algorithm">
+    <meta property="og:title" content="First Non-Repeating Character Algorithm - Hash Table Frequency Count">
+    <meta property="og:description" content="Master First Non-Repeating Character with optimal hash table solution. Complete coding interview guide with frequency counting examples in 5 programming languages.">
+    <meta property="og:type" content="article">
+    <meta name="author" content="DSA Problem Bank">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://codequest.space/problems/first-non-repeating-character.html">
+    <meta property="og:url" content="https://codequest.space/problems/first-non-repeating-character.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="First Non-Repeating Character Algorithm - Hash Table Technique">
+    <meta name="twitter:description" content="Learn First Non-Repeating Character algorithm with optimal hash table solution. Complete with frequency counting examples and complexity analysis.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "First Non-Repeating Character Algorithm - Hash Table Frequency Count",
+        "description": "Master First Non-Repeating Character algorithm using hash table frequency counting for efficient character detection and analysis.",
+        "author": {
+            "@type": "Organization",
+            "name": "DSA Problem Bank"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "DSA Problem Bank"
+        },
+        "datePublished": "2024-08-11",
+        "dateModified": "2024-08-11",
+        "programmingLanguage": ["C++", "Java", "Python", "Go", "JavaScript"],
+        "articleSection": "String Algorithms",
+        "difficulty": "Easy",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(1)"
+    }
+    </script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html#categories">Categories</a>
+                    <a href="../categories/strings.html">Strings</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="problem-header">
+                <div class="breadcrumb">
+                    <a href="../index.html">Home</a> > 
+                    <a href="../categories/strings.html">Strings</a> > 
+                    <span>First Non-Repeating Character</span>
+                </div>
+                <h1>First Non-Repeating Character Algorithm</h1>
+                <div class="problem-meta">
+                    <span class="difficulty easy">Easy</span>
+                    <span class="category">String Analysis</span>
+                    <span class="technique">Hash Table</span>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Problem Statement</h2>
+                <p>Write a function that takes in a string of lowercase English-alphabet letters and returns the index of the string's first non-repeating character.</p>
+                <p>The first non-repeating character is the first character in the string that occurs exactly once.</p>
+                <p>If the input string doesn't have any non-repeating characters, your function should return -1.</p>
+
+                <div class="example">
+                    <h3>Examples</h3>
+                    <div class="example-item">
+                        <strong>Input:</strong> "abcddca"<br>
+                        <strong>Output:</strong> 1<br>
+                        <strong>Explanation:</strong> 'b' is the first character that appears exactly once (at index 1)
+                    </div>
+                    <div class="example-item">
+                        <strong>Input:</strong> "aabbcc"<br>
+                        <strong>Output:</strong> -1<br>
+                        <strong>Explanation:</strong> All characters appear more than once
+                    </div>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Example Walkthrough</h2>
+                <div class="walkthrough">
+                    <h3>Input: "abcddca"</h3>
+                    
+                    <div class="step">
+                        <h4>Step 1: Build frequency map</h4>
+                        <p><strong>String:</strong> a b c d d c a</p>
+                        <p><strong>Indices:</strong> 0 1 2 3 4 5 6</p>
+                        <p><strong>Traverse and count frequencies:</strong></p>
+                        <ul>
+                            <li>char 'a': appears at indices 0, 6 → count = 2</li>
+                            <li>char 'b': appears at index 1 → count = 1</li>
+                            <li>char 'c': appears at indices 2, 5 → count = 2</li>
+                            <li>char 'd': appears at indices 3, 4 → count = 2</li>
+                        </ul>
+                        <p><strong>Frequency map:</strong> {'a': 2, 'b': 1, 'c': 2, 'd': 2}</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 2: Find first non-repeating character</h4>
+                        <p><strong>Traverse string again to maintain order:</strong></p>
+                        <ul>
+                            <li>Index 0, char 'a': frequency = 2 (repeating, skip)</li>
+                            <li>Index 1, char 'b': frequency = 1 (non-repeating, found!) ✓</li>
+                        </ul>
+                        <p><strong>Result:</strong> Return index 1</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Why two passes are necessary</h4>
+                        <p><strong>Insertion order consideration:</strong> In Python 3.7+, dictionaries maintain insertion order, but we still traverse the original string to ensure we find the first occurrence in the correct sequence.</p>
+                        <p><strong>Interview-ready approach:</strong> Two-pass solution works consistently across all programming languages and interview scenarios.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Solutions</h2>
+                
+                <div class="approach">
+                    <h3>Approach: Hash Table Frequency Count</h3>
+                    <p><strong>Intuition:</strong> First pass to count character frequencies, second pass to find the first character with frequency 1 while maintaining original order.</p>
+                    
+                    <div class="code-container">
+                        <div class="code-tabs">
+                            <button class="tab-button active" data-lang="python">Python</button>
+                            <button class="tab-button" data-lang="cpp">C++</button>
+                            <button class="tab-button" data-lang="java">Java</button>
+                            <button class="tab-button" data-lang="go">Go</button>
+                            <button class="tab-button" data-lang="javascript">JavaScript</button>
+                        </div>
+
+                        <div id="python" class="code-tab active">
+<pre><code>def first_non_rep_char(word):
+    # Step 1: Build frequency map
+    freq_map = {}
+    for char in word:
+        freq_map[char] = freq_map.get(char, 0) + 1
+    
+    # Step 2: Find first character with frequency 1
+    for i, char in enumerate(word):
+        if freq_map[char] == 1:
+            return i
+    
+    return -1
+
+# Test cases
+print(first_non_rep_char("abcddca"))    # 1 ('b')
+print(first_non_rep_char("aabbcc"))     # -1
+print(first_non_rep_char("abccba"))     # -1
+print(first_non_rep_char("abcdef"))     # 0 ('a')
+</code></pre>
+                        </div>
+
+                        <div id="cpp" class="code-tab">
+<pre><code>#include &lt;string&gt;
+#include &lt;unordered_map&gt;
+#include &lt;iostream&gt;
+using namespace std;
+
+int firstNonRepeatingChar(string word) {
+    // Step 1: Build frequency map
+    unordered_map&lt;char, int&gt; freqMap;
+    for (char c : word) {
+        freqMap[c]++;
+    }
+    
+    // Step 2: Find first character with frequency 1
+    for (int i = 0; i &lt; word.length(); i++) {
+        if (freqMap[word[i]] == 1) {
+            return i;
+        }
+    }
+    
+    return -1;
+}
+
+int main() {
+    cout &lt;&lt; firstNonRepeatingChar("abcddca") &lt;&lt; endl;  // 1
+    cout &lt;&lt; firstNonRepeatingChar("aabbcc") &lt;&lt; endl;   // -1
+    cout &lt;&lt; firstNonRepeatingChar("abcdef") &lt;&lt; endl;   // 0
+    return 0;
+}
+</code></pre>
+                        </div>
+
+                        <div id="java" class="code-tab">
+<pre><code>import java.util.*;
+
+public class FirstNonRepeatingChar {
+    public static int firstNonRepeatingChar(String word) {
+        // Step 1: Build frequency map
+        Map&lt;Character, Integer&gt; freqMap = new HashMap&lt;&gt;();
+        for (char c : word.toCharArray()) {
+            freqMap.put(c, freqMap.getOrDefault(c, 0) + 1);
+        }
+        
+        // Step 2: Find first character with frequency 1
+        for (int i = 0; i &lt; word.length(); i++) {
+            if (freqMap.get(word.charAt(i)) == 1) {
+                return i;
+            }
+        }
+        
+        return -1;
+    }
+    
+    public static void main(String[] args) {
+        System.out.println(firstNonRepeatingChar("abcddca"));  // 1
+        System.out.println(firstNonRepeatingChar("aabbcc"));   // -1
+        System.out.println(firstNonRepeatingChar("abcdef"));   // 0
+    }
+}
+</code></pre>
+                        </div>
+
+                        <div id="go" class="code-tab">
+<pre><code>package main
+
+import "fmt"
+
+func firstNonRepeatingChar(word string) int {
+    // Step 1: Build frequency map
+    freqMap := make(map[rune]int)
+    for _, char := range word {
+        freqMap[char]++
+    }
+    
+    // Step 2: Find first character with frequency 1
+    for i, char := range word {
+        if freqMap[char] == 1 {
+            return i
+        }
+    }
+    
+    return -1
+}
+
+func main() {
+    fmt.Println(firstNonRepeatingChar("abcddca"))  // 1
+    fmt.Println(firstNonRepeatingChar("aabbcc"))   // -1
+    fmt.Println(firstNonRepeatingChar("abcdef"))   // 0
+}
+</code></pre>
+                        </div>
+
+                        <div id="javascript" class="code-tab">
+<pre><code>function firstNonRepeatingChar(word) {
+    // Step 1: Build frequency map
+    const freqMap = {};
+    for (let char of word) {
+        freqMap[char] = (freqMap[char] || 0) + 1;
+    }
+    
+    // Step 2: Find first character with frequency 1
+    for (let i = 0; i < word.length; i++) {
+        if (freqMap[word[i]] === 1) {
+            return i;
+        }
+    }
+    
+    return -1;
+}
+
+// Test cases
+console.log(firstNonRepeatingChar("abcddca"));  // 1
+console.log(firstNonRepeatingChar("aabbcc"));   // -1
+console.log(firstNonRepeatingChar("abcdef"));   // 0
+</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <div class="complexity-item">
+                    <h3>Time Complexity: O(n)</h3>
+                    <p>Where n is the length of the string. We make two passes through the string: one to build the frequency map and one to find the first non-repeating character.</p>
+                </div>
+                <div class="complexity-item">
+                    <h3>Space Complexity: O(1)</h3>
+                    <p>The frequency map can contain at most 26 characters (lowercase English letters), which is constant space regardless of input size.</p>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Key Insights</h2>
+                <ul>
+                    <li><strong>Two-Pass Strategy:</strong> First pass builds frequency map, second pass finds result in original order</li>
+                    <li><strong>Order Preservation:</strong> Second pass ensures we find the first occurrence, not just any non-repeating character</li>
+                    <li><strong>Constant Space:</strong> With only lowercase letters, the hash map size is bounded by 26</li>
+                    <li><strong>Early Termination:</strong> Return immediately when first non-repeating character is found</li>
+                </ul>
+            </div>
+
+            <div class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Why not use Python dict's insertion order directly?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>While Python 3.7+ dicts maintain insertion order, the two-pass approach is more interview-friendly and works consistently across all programming languages and Python versions.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can we solve this in one pass?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>One-pass solutions exist but are more complex, requiring additional data structures like linked lists or queues to track order. The two-pass solution is cleaner and easier to understand.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What if the string contains uppercase letters?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The algorithm works the same way. The space complexity would still be O(1) since we'd have at most 52 characters (26 lowercase + 26 uppercase).</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How to optimize for very long strings with few unique characters?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The current solution is already optimal. Even with few unique characters, we still need to examine each character at least once to build accurate frequency counts.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can we return the character instead of the index?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, simply return the character directly: `return char` instead of `return i`. You might also return a special character like '\0' or space instead of -1 for no result.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="related-problems">
+                <h2>Related Problems</h2>
+                <div class="problem-links">
+                    <a href="common-characters.html" class="problem-link">
+                        <h3>Common Characters</h3>
+                        <p>Character frequency analysis across multiple strings</p>
+                    </a>
+                    <a href="palindrome-check.html" class="problem-link">
+                        <h3>Palindrome Check</h3>
+                        <p>String traversal and character comparison</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

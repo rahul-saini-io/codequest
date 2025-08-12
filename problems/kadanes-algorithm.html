@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kadane's Algorithm - Maximum Subarray Sum | DSA Problem Bank</title>
+    <meta name="description" content="Master Kadane's Algorithm for finding maximum subarray sum. Learn dynamic programming approach, time complexity analysis, and implementation in 5 languages.">
+    <meta name="keywords" content="Kadane's Algorithm, maximum subarray sum, dynamic programming, Kadane's Algorithm explanation, subarray problems, DP optimization, coding interview">
+    <meta property="og:title" content="Kadane's Algorithm - Maximum Subarray Sum">
+    <meta property="og:description" content="Complete Kadane's Algorithm explanation with optimal solution">
+    <meta property="og:type" content="article">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../categories/kadanes-algorithm.html">Kadane's</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Home</a> > <a href="../categories/kadanes-algorithm.html">Kadane's Algorithm</a> > <span>Kadane's Algorithm</span>
+        </div>
+    </div>
+
+    <main class="problem-content">
+        <article>
+            <header>
+                <h1>Kadane's Algorithm - Maximum Subarray Sum</h1>
+            </header>
+
+            <section class="problem-statement">
+                <h2>Problem Statement</h2>
+                <p>Given an integer array <code>nums</code>, find the contiguous subarray (containing at least one number) which has the largest sum and return its sum.</p>
+                <p>This is the classic problem that Kadane's Algorithm solves optimally in linear time.</p>
+                
+                <h3>Examples</h3>
+                <pre><code>Input: nums = [-2,1,-3,4,-1,2,1,-5,4]
+Output: 6
+Explanation: [4,-1,2,1] has the largest sum = 6.
+
+Input: nums = [1]
+Output: 1
+
+Input: nums = [5,4,-1,7,8]
+Output: 23
+Explanation: [5,4,-1,7,8] has the largest sum = 23.</code></pre>
+            </section>
+
+            <section class="approach">
+                <h2>Approach 1: Brute Force (Good)</h2>
+                <p>Check all possible subarrays by using nested loops. Calculate sum for each subarray and track the maximum.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('brute-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('brute-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('brute-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('brute-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('brute-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="brute-cpp">
+                        <pre><code>int maxSubArray(vector&lt;int&gt;&amp; nums) {
+    int maxSum = INT_MIN;
+    int n = nums.size();
+    
+    // Try all possible subarrays
+    for (int i = 0; i &lt; n; i++) {
+        int currentSum = 0;
+        for (int j = i; j &lt; n; j++) {
+            currentSum += nums[j];
+            maxSum = max(maxSum, currentSum);
+        }
+    }
+    
+    return maxSum;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="brute-java">
+                        <pre><code>public int maxSubArray(int[] nums) {
+    int maxSum = Integer.MIN_VALUE;
+    int n = nums.length;
+    
+    // Try all possible subarrays
+    for (int i = 0; i &lt; n; i++) {
+        int currentSum = 0;
+        for (int j = i; j &lt; n; j++) {
+            currentSum += nums[j];
+            maxSum = Math.max(maxSum, currentSum);
+        }
+    }
+    
+    return maxSum;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="brute-python">
+                        <pre><code>def max_sub_array(nums):
+    max_sum = float('-inf')
+    n = len(nums)
+    
+    # Try all possible subarrays
+    for i in range(n):
+        current_sum = 0
+        for j in range(i, n):
+            current_sum += nums[j]
+            max_sum = max(max_sum, current_sum)
+    
+    return max_sum</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="brute-golang">
+                        <pre><code>import "math"
+
+func maxSubArray(nums []int) int {
+    maxSum := math.MinInt32
+    n := len(nums)
+    
+    // Try all possible subarrays
+    for i := 0; i &lt; n; i++ {
+        currentSum := 0
+        for j := i; j &lt; n; j++ {
+            currentSum += nums[j]
+            if currentSum &gt; maxSum {
+                maxSum = currentSum
+            }
+        }
+    }
+    
+    return maxSum
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="brute-javascript">
+                        <pre><code>function maxSubArray(nums) {
+    let maxSum = -Infinity;
+    const n = nums.length;
+    
+    // Try all possible subarrays
+    for (let i = 0; i &lt; n; i++) {
+        let currentSum = 0;
+        for (let j = i; j &lt; n; j++) {
+            currentSum += nums[j];
+            maxSum = Math.max(maxSum, currentSum);
+        }
+    }
+    
+    return maxSum;
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="approach">
+                <h2>Approach 2: Kadane's Algorithm (Best)</h2>
+                <p>The optimal dynamic programming solution. At each position, decide whether to extend the current subarray or start a new one.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('kadane-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('kadane-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('kadane-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('kadane-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('kadane-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="kadane-cpp">
+                        <pre><code>int maxSubArray(vector&lt;int&gt;&amp; nums) {
+    int maxSum = nums[0];      // Global maximum sum
+    int currentSum = nums[0];  // Maximum sum ending at current position
+    
+    for (int i = 1; i &lt; nums.size(); i++) {
+        // Key decision: extend current subarray or start new one
+        currentSum = max(nums[i], currentSum + nums[i]);
+        
+        // Update global maximum if we found a better sum
+        maxSum = max(maxSum, currentSum);
+    }
+    
+    return maxSum;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="kadane-java">
+                        <pre><code>public int maxSubArray(int[] nums) {
+    int maxSum = nums[0];      // Global maximum sum
+    int currentSum = nums[0];  // Maximum sum ending at current position
+    
+    for (int i = 1; i &lt; nums.length; i++) {
+        // Key decision: extend current subarray or start new one
+        currentSum = Math.max(nums[i], currentSum + nums[i]);
+        
+        // Update global maximum if we found a better sum
+        maxSum = Math.max(maxSum, currentSum);
+    }
+    
+    return maxSum;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="kadane-python">
+                        <pre><code>def max_sub_array(nums):
+    max_sum = nums[0]      # Global maximum sum
+    current_sum = nums[0]  # Maximum sum ending at current position
+    
+    for i in range(1, len(nums)):
+        # Key decision: extend current subarray or start new one
+        current_sum = max(nums[i], current_sum + nums[i])
+        
+        # Update global maximum if we found a better sum
+        max_sum = max(max_sum, current_sum)
+    
+    return max_sum</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="kadane-golang">
+                        <pre><code>func maxSubArray(nums []int) int {
+    maxSum := nums[0]      // Global maximum sum
+    currentSum := nums[0]  // Maximum sum ending at current position
+    
+    for i := 1; i &lt; len(nums); i++ {
+        // Key decision: extend current subarray or start new one
+        if nums[i] &gt; currentSum + nums[i] {
+            currentSum = nums[i]
+        } else {
+            currentSum = currentSum + nums[i]
+        }
+        
+        // Update global maximum if we found a better sum
+        if currentSum &gt; maxSum {
+            maxSum = currentSum
+        }
+    }
+    
+    return maxSum
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="kadane-javascript">
+                        <pre><code>function maxSubArray(nums) {
+    let maxSum = nums[0];      // Global maximum sum
+    let currentSum = nums[0];  // Maximum sum ending at current position
+    
+    for (let i = 1; i &lt; nums.length; i++) {
+        // Key decision: extend current subarray or start new one
+        currentSum = Math.max(nums[i], currentSum + nums[i]);
+        
+        // Update global maximum if we found a better sum
+        maxSum = Math.max(maxSum, currentSum);
+    }
+    
+    return maxSum;
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>Kadane's Algorithm Detailed Explanation</h3>
+                <ol>
+                    <li><strong>Initialization:</strong> Set both maxSum and currentSum to the first element.</li>
+                    <li><strong>Core Decision:</strong> For each element, choose between:
+                        <ul>
+                            <li>Starting a new subarray from current element (nums[i])</li>
+                            <li>Extending the existing subarray (currentSum + nums[i])</li>
+                        </ul>
+                    </li>
+                    <li><strong>Local Optimality:</strong> If currentSum becomes negative, it's better to start fresh.</li>
+                    <li><strong>Global Tracking:</strong> Always update maxSum with the best sum found so far.</li>
+                    <li><strong>Key Insight:</strong> This greedy approach leads to optimal solution due to optimal substructure property.</li>
+                </ol>
+
+                <h3>Step-by-Step Walkthrough</h3>
+                <p>For array [-2, 1, -3, 4, -1, 2, 1, -5, 4]:</p>
+                <pre><code>i=0: maxSum=-2, currentSum=-2
+i=1: currentSum=max(1, -2+1)=1, maxSum=max(-2,1)=1
+i=2: currentSum=max(-3, 1-3)=-2, maxSum=max(1,-2)=1
+i=3: currentSum=max(4, -2+4)=4, maxSum=max(1,4)=4
+i=4: currentSum=max(-1, 4-1)=3, maxSum=max(4,3)=4
+i=5: currentSum=max(2, 3+2)=5, maxSum=max(4,5)=5
+i=6: currentSum=max(1, 5+1)=6, maxSum=max(5,6)=6
+i=7: currentSum=max(-5, 6-5)=1, maxSum=max(6,1)=6
+i=8: currentSum=max(4, 1+4)=5, maxSum=max(6,5)=6</code></pre>
+            </section>
+
+            <section class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <table class="complexity-table">
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th>Time Complexity</th>
+                            <th>Space Complexity</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Brute Force</td>
+                            <td>O(n²)</td>
+                            <td>O(1)</td>
+                            <td>Check all possible subarrays</td>
+                        </tr>
+                        <tr>
+                            <td>Kadane's Algorithm</td>
+                            <td>O(n)</td>
+                            <td>O(1)</td>
+                            <td>Single pass with constant space</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Why is Kadane's Algorithm optimal?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Kadane's Algorithm is optimal because it makes locally optimal choices that lead to a globally optimal solution. The key insight is that if the sum up to a point becomes negative, it's better to start fresh rather than carry the negative sum forward.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How does it handle all negative numbers?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        When all numbers are negative, Kadane's Algorithm correctly returns the largest (least negative) single element. This happens because currentSum will reset to each element when it's larger than currentSum + element.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can we find the actual subarray indices?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! We can track start and end indices by recording when we start a new subarray (when we choose nums[i] over currentSum + nums[i]) and when we update maxSum. This requires just two additional variables.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What's the intuition behind the algorithm?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Think of it as walking through the array with a running sum. If the sum becomes a burden (negative), drop it and start fresh. Always remember the best sum you've seen. This greedy approach works because a negative prefix can never help maximize the total sum.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Are there variations of this problem?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! Common variations include Maximum Product Subarray (handle negatives and zeros), Maximum Sum Circular Subarray (array is circular), Maximum Sum with at most K elements, and 2D version (Maximum Sum Rectangle).
+                    </div>
+                </div>
+            </section>
+
+            <section class="related-problems">
+                <h3>Related Problems</h3>
+                <ul>
+                    <li><a href="../problems/maximum-subarray.html">Maximum Subarray</a> - Same problem, different perspective</li>
+                    <li><a href="../problems/maximum-product-subarray.html">Maximum Product Subarray</a> - Product variation</li>
+                    <li>Maximum Sum Circular Subarray (Coming Soon)</li>
+                    <li>Best Time to Buy and Sell Stock (Coming Soon) - Similar DP pattern</li>
+                    <li>House Robber (Coming Soon) - Another DP problem</li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

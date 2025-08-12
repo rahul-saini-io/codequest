@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two Sum Sorted Array Solution - Optimal Two Pointer Technique O(1) Space | Interview</title>
+    <meta name="description" content="Master Two Sum II sorted array with optimal two pointer technique in O(n) time, O(1) space. Complete coding interview solution with examples in C++, Java, Python, Go, JavaScript. Learn left/right pointer optimization.">
+    <meta name="keywords" content="two sum sorted, two sum II, two pointer technique sorted array, find pair sorted array target, optimal space complexity two sum, sorted array algorithm, two pointers coding interview, binary search alternative, array sum optimization, leetcode two sum II">
+    <meta property="og:title" content="Two Sum Sorted Array - Optimal Two Pointer Technique">
+    <meta property="og:description" content="Master Two Sum II with optimal two pointer technique. O(n) time, O(1) space solution for sorted arrays with detailed examples.">
+    <meta property="og:type" content="article">
+    <meta name="author" content="DSA Problem Bank">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://codequest.space/problems/two-sum-sorted.html">
+    <meta property="og:url" content="https://codequest.space/problems/two-sum-sorted.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Two Sum Sorted Array - Two Pointer Technique">
+    <meta name="twitter:description" content="Learn optimal two pointer technique for sorted array Two Sum problem. O(1) space complexity solution.">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../categories/arrays.html">Arrays</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Home</a> > <a href="../categories/arrays.html">Arrays</a> > <span>Two Sum II - Sorted</span>
+        </div>
+    </div>
+
+    <main class="problem-content">
+        <article>
+            <header>
+                <h1>Two Sum II - Input Array Is Sorted</h1>
+            </header>
+
+            <section class="problem-statement">
+                <h2>Problem Statement</h2>
+                <p>Given a 1-indexed array of integers <code>numbers</code> that is already sorted in non-decreasing order, find two numbers such that they add up to a specific <code>target</code> number. Let these two numbers be <code>numbers[index1]</code> and <code>numbers[index2]</code> where <code>1 ≤ index1 < index2 ≤ numbers.length</code>.</p>
+                <p>Return the values of the two numbers (not indices) since we can sort the array.</p>
+                
+                <h3>Example</h3>
+                <pre><code>Input: numbers = [2,7,11,15], target = 9
+Output: [2, 7]
+Explanation: The sum of 2 and 7 is 9. 
+
+Input: numbers = [2,3,4], target = 6
+Output: [2, 4]
+
+Input: numbers = [-1,0], target = -1
+Output: [-1, 0]</code></pre>
+            </section>
+
+            <section class="approach">
+                <h2>Approach: Two Pointers (Optimal)</h2>
+                <p>Since the array is sorted, we can use two pointers technique. Place one pointer at the start and another at the end, then move them based on the current sum.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('two-ptr-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('two-ptr-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('two-ptr-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('two-ptr-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('two-ptr-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="two-ptr-cpp">
+                        <pre><code>vector&lt;int&gt; twoSum(vector&lt;int&gt;&amp; numbers, int target) {
+    // Sort array if not already sorted
+    sort(numbers.begin(), numbers.end());
+    
+    // Two pointers at start and end
+    int i = 0, j = numbers.size() - 1;
+    
+    while (i &lt; j) {
+        int sum = numbers[i] + numbers[j];
+        if (sum &lt; target) {
+            i++;
+        } else if (sum &gt; target) {
+            j--;
+        } else {
+            return {numbers[i], numbers[j]};
+        }
+    }
+    
+    return {}; // No solution found
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="two-ptr-java">
+                        <pre><code>public int[] twoSum(int[] numbers, int target) {
+    // Sort array if not already sorted
+    Arrays.sort(numbers);
+    
+    // Two pointers at start and end
+    int i = 0, j = numbers.length - 1;
+    
+    while (i &lt; j) {
+        int sum = numbers[i] + numbers[j];
+        if (sum &lt; target) {
+            i++;
+        } else if (sum &gt; target) {
+            j--;
+        } else {
+            return new int[]{numbers[i], numbers[j]};
+        }
+    }
+    
+    return new int[0]; // No solution found
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="two-ptr-python">
+                        <pre><code>def two_sum_sort(array, target):
+    # Sort array inplace
+    array.sort()
+    
+    # Take two pointers i & j
+    i, j = 0, len(array) - 1
+    
+    while i &lt; j:
+        sum_val = array[i] + array[j]
+        if sum_val &lt; target:
+            i += 1
+        elif sum_val &gt; target:
+            j -= 1
+        else:
+            return [array[i], array[j]]
+    
+    return []  # No solution found</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="two-ptr-golang">
+                        <pre><code>import "sort"
+
+func twoSum(numbers []int, target int) []int {
+    // Sort array if not already sorted
+    sort.Ints(numbers)
+    
+    // Two pointers at start and end
+    i, j := 0, len(numbers)-1
+    
+    for i &lt; j {
+        sum := numbers[i] + numbers[j]
+        if sum &lt; target {
+            i++
+        } else if sum &gt; target {
+            j--
+        } else {
+            return []int{numbers[i], numbers[j]}
+        }
+    }
+    
+    return []int{} // No solution found
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="two-ptr-javascript">
+                        <pre><code>function twoSum(numbers, target) {
+    // Sort array if not already sorted
+    numbers.sort((a, b) =&gt; a - b);
+    
+    // Two pointers at start and end
+    let i = 0, j = numbers.length - 1;
+    
+    while (i &lt; j) {
+        const sum = numbers[i] + numbers[j];
+        if (sum &lt; target) {
+            i++;
+        } else if (sum &gt; target) {
+            j--;
+        } else {
+            return [numbers[i], numbers[j]];
+        }
+    }
+    
+    return []; // No solution found
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>Algorithm Explanation</h3>
+                <ol>
+                    <li><strong>Sort the array:</strong> If not already sorted, sort it in ascending order.</li>
+                    <li><strong>Initialize pointers:</strong> Place left pointer at start (i=0) and right pointer at end (j=length-1).</li>
+                    <li><strong>Compare sum:</strong> Calculate sum = numbers[i] + numbers[j]</li>
+                    <li><strong>Adjust pointers:</strong>
+                        <ul>
+                            <li>If sum &lt; target: increment left pointer (need larger sum)</li>
+                            <li>If sum &gt; target: decrement right pointer (need smaller sum)</li>
+                            <li>If sum == target: found the answer, return both values</li>
+                        </ul>
+                    </li>
+                    <li><strong>Continue until pointers meet:</strong> The algorithm guarantees finding a solution if one exists.</li>
+                </ol>
+
+                <h3>Example Walkthrough</h3>
+                <p>For array = [-1, 6, 5, 0, 17, 6, 12], target = 12:</p>
+                <pre><code>Original: [-1, 6, 5, 0, 17, 6, 12]
+Sorted:   [-1, 0, 5, 6, 6, 12, 17]
+
+i=0, j=6: array[0] + array[6] = -1 + 17 = 16
+  16 > 12 → j-- → j = 5
+
+i=0, j=5: array[0] + array[5] = -1 + 12 = 11  
+  11 < 12 → i++ → i = 1
+
+i=1, j=5: array[1] + array[5] = 0 + 12 = 12
+  12 == 12 ✓ → return [0, 12]
+
+Answer: [0, 12]</code></pre>
+            </section>
+
+            <section class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <table class="complexity-table">
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th>Time Complexity</th>
+                            <th>Space Complexity</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Two Pointers (Pre-sorted)</td>
+                            <td>O(n)</td>
+                            <td>O(1)</td>
+                            <td>Linear scan with constant space</td>
+                        </tr>
+                        <tr>
+                            <td>Two Pointers (Need sorting)</td>
+                            <td>O(n log n)</td>
+                            <td>O(1)</td>
+                            <td>Sorting dominates the time complexity</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Why does the two-pointer approach work for sorted arrays?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        In a sorted array, if the current sum is too small, we need to increase it by moving the left pointer right. If the sum is too large, we decrease it by moving the right pointer left. This monotonic property guarantees we find the solution without missing any possibilities.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What if we need indices instead of values?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        If we need indices, we cannot sort the array as it would lose the original positions. In that case, we'd use the hash table approach from Two Sum I with O(n) space complexity.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can there be multiple valid pairs?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        The problem typically guarantees exactly one solution. If multiple solutions exist, this algorithm returns the first one found, which would be the pair with the smallest left element due to the sorted nature.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How does this compare to the hash table approach?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        For sorted arrays, two pointers is better: O(1) space vs O(n) space, and often better cache locality. For unsorted arrays where we need indices, hash table approach is preferred as it avoids the O(n log n) sorting cost.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What about duplicate elements?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        The algorithm handles duplicates correctly. It will find the first valid pair encountered during the two-pointer traversal. If the array has duplicates of the target elements, it returns one valid combination.
+                    </div>
+                </div>
+            </section>
+
+            <section class="related-problems">
+                <h3>Related Problems</h3>
+                <ul>
+                    <li><a href="../problems/two-sum.html">Two Sum</a> - Hash table approach when indices are needed</li>
+                    <li><a href="../problems/valid-subsequence.html">Valid Subsequence</a> - Another two-pointer problem</li>
+                    <li><a href="../problems/squares-of-sorted-array.html">Squares of Sorted Array</a> - Two-pointer technique</li>
+                    <li>3Sum (Coming Soon) - Extension to three numbers</li>
+                    <li>Container With Most Water (Coming Soon) - Two-pointer optimization</li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two Sum Algorithm Solution - Hash Table & Two Pointer Techniques | Coding Interview</title>
+    <meta name="description" content="Master Two Sum algorithm with optimal hash table solution in O(n) time. Complete coding interview preparation with brute force, hash table, and two pointer techniques. Code examples in C++, Java, Python, Go, JavaScript.">
+    <meta name="keywords" content="two sum, two sum algorithm solution, hash table two pointer technique, find pair with target sum, coding interview two sum problem, leetcode two sum explanation, array sum pair sum, two sum leetcode solution, coding interview preparation, hash table optimization">
+    <meta property="og:title" content="Two Sum Algorithm Solution - Hash Table & Two Pointer Techniques">
+    <meta property="og:description" content="Master Two Sum algorithm with optimal O(n) hash table solution. Complete coding interview guide with examples in 5 programming languages.">
+    <meta property="og:type" content="article">
+    <meta name="author" content="DSA Problem Bank">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://codequest.space/problems/two-sum.html">
+    <meta property="og:url" content="https://codequest.space/problems/two-sum.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Two Sum Algorithm Solution - Hash Table Technique">
+    <meta name="twitter:description" content="Learn Two Sum algorithm with optimal hash table solution. Complete with code examples and complexity analysis.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Two Sum Algorithm Solution - Hash Table & Two Pointer Techniques",
+        "description": "Master Two Sum algorithm with optimal hash table solution in O(n) time. Complete coding interview preparation with code examples in 5 programming languages.",
+        "author": {
+            "@type": "Organization",
+            "name": "DSA Problem Bank"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "DSA Problem Bank"
+        },
+        "datePublished": "2024-08-11",
+        "dateModified": "2024-08-11",
+        "programmingLanguage": ["C++", "Java", "Python", "JavaScript", "Go"],
+        "about": {
+            "@type": "Thing",
+            "name": "Two Sum Algorithm"
+        },
+        "teaches": [
+            "Hash Table Optimization",
+            "Two Pointer Technique", 
+            "Array Problem Solving",
+            "Time Complexity Analysis",
+            "Coding Interview Preparation"
+        ],
+        "difficulty": "Easy",
+        "timeComplexity": "O(n)",
+        "spaceComplexity": "O(n)"
+    }
+    </script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../categories/arrays.html">Arrays</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Home</a> > <a href="../categories/arrays.html">Arrays</a> > <span>Two Sum</span>
+        </div>
+    </div>
+
+    <main class="problem-content">
+        <article>
+            <header>
+                <h1>Two Sum - Find Pair with Target Sum</h1>
+            </header>
+
+            <section class="problem-statement">
+                <h2>Problem Statement</h2>
+                <p>Given an array of integers <code>nums</code> and an integer <code>target</code>, return the indices of the two numbers such that they add up to <code>target</code>.</p>
+                <p>You may assume that each input would have exactly one solution, and you may not use the same element twice.</p>
+                <p>You can return the answer in any order.</p>
+                
+                <h3>Example</h3>
+                <pre><code>Input: nums = [2,7,11,15], target = 9
+Output: [0,1]
+Explanation: Because nums[0] + nums[1] = 2 + 7 = 9, we return [0, 1].</code></pre>
+            </section>
+
+            <section class="approach">
+                <h2>Approach 1: Brute Force (Good)</h2>
+                <p>Check every pair of numbers in the array to see if they sum to the target.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('brute-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('brute-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('brute-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('brute-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('brute-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="brute-cpp">
+                        <pre><code>vector&lt;int&gt; twoSum(vector&lt;int&gt;&amp; nums, int target) {
+    // Check every pair of numbers
+    for (int i = 0; i &lt; nums.size(); i++) {
+        for (int j = i + 1; j &lt; nums.size(); j++) {
+            if (nums[i] + nums[j] == target) {
+                return {i, j};
+            }
+        }
+    }
+    return {}; // No solution found
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="brute-java">
+                        <pre><code>public int[] twoSum(int[] nums, int target) {
+    // Check every pair of numbers
+    for (int i = 0; i &lt; nums.length; i++) {
+        for (int j = i + 1; j &lt; nums.length; j++) {
+            if (nums[i] + nums[j] == target) {
+                return new int[]{i, j};
+            }
+        }
+    }
+    return new int[0]; // No solution found
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="brute-python">
+                        <pre><code>def two_sum(nums, target):
+    # Check every pair of numbers
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            if nums[i] + nums[j] == target:
+                return [i, j]
+    return []  # No solution found</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="brute-golang">
+                        <pre><code>func twoSum(nums []int, target int) []int {
+    // Check every pair of numbers
+    for i := 0; i &lt; len(nums); i++ {
+        for j := i + 1; j &lt; len(nums); j++ {
+            if nums[i] + nums[j] == target {
+                return []int{i, j}
+            }
+        }
+    }
+    return []int{} // No solution found
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="brute-javascript">
+                        <pre><code>function twoSum(nums, target) {
+    // Check every pair of numbers
+    for (let i = 0; i &lt; nums.length; i++) {
+        for (let j = i + 1; j &lt; nums.length; j++) {
+            if (nums[i] + nums[j] === target) {
+                return [i, j];
+            }
+        }
+    }
+    return []; // No solution found
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="approach">
+                <h2>Approach 2: Hash Table - One Pass (Best)</h2>
+                <p>Use a hash table to store numbers we've seen and their indices. For each number, check if its complement (target - current number) exists in the hash table.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('hash-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('hash-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('hash-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('hash-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('hash-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="hash-cpp">
+                        <pre><code>vector&lt;int&gt; twoSum(vector&lt;int&gt;&amp; nums, int target) {
+    unordered_map&lt;int, int&gt; numMap; // value -> index
+    
+    for (int i = 0; i &lt; nums.size(); i++) {
+        int complement = target - nums[i];
+        
+        // Check if complement exists in hash table
+        if (numMap.find(complement) != numMap.end()) {
+            return {numMap[complement], i};
+        }
+        
+        // Store current number and its index
+        numMap[nums[i]] = i;
+    }
+    
+    return {}; // No solution found
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="hash-java">
+                        <pre><code>public int[] twoSum(int[] nums, int target) {
+    Map&lt;Integer, Integer&gt; numMap = new HashMap&lt;&gt;(); // value -> index
+    
+    for (int i = 0; i &lt; nums.length; i++) {
+        int complement = target - nums[i];
+        
+        // Check if complement exists in hash table
+        if (numMap.containsKey(complement)) {
+            return new int[]{numMap.get(complement), i};
+        }
+        
+        // Store current number and its index
+        numMap.put(nums[i], i);
+    }
+    
+    return new int[0]; // No solution found
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="hash-python">
+                        <pre><code>def two_sum(nums, target):
+    num_map = {}  # value -> index
+    
+    for i, num in enumerate(nums):
+        complement = target - num
+        
+        # Check if complement exists in hash table
+        if complement in num_map:
+            return [num_map[complement], i]
+        
+        # Store current number and its index
+        num_map[num] = i
+    
+    return []  # No solution found</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="hash-golang">
+                        <pre><code>func twoSum(nums []int, target int) []int {
+    numMap := make(map[int]int) // value -> index
+    
+    for i, num := range nums {
+        complement := target - num
+        
+        // Check if complement exists in hash table
+        if index, exists := numMap[complement]; exists {
+            return []int{index, i}
+        }
+        
+        // Store current number and its index
+        numMap[num] = i
+    }
+    
+    return []int{} // No solution found
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="hash-javascript">
+                        <pre><code>function twoSum(nums, target) {
+    const numMap = new Map(); // value -> index
+    
+    for (let i = 0; i &lt; nums.length; i++) {
+        const complement = target - nums[i];
+        
+        // Check if complement exists in hash table
+        if (numMap.has(complement)) {
+            return [numMap.get(complement), i];
+        }
+        
+        // Store current number and its index
+        numMap.set(nums[i], i);
+    }
+    
+    return []; // No solution found
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>Algorithm Explanation</h3>
+                <ol>
+                    <li><strong>Initialize hash table:</strong> Create a hash map to store number values as keys and their indices as values.</li>
+                    <li><strong>Iterate through array:</strong> For each number in the array, calculate its complement (target - current number).</li>
+                    <li><strong>Check complement:</strong> Look up the complement in the hash table. If found, return the stored index and current index.</li>
+                    <li><strong>Store current number:</strong> If complement not found, store the current number and its index in the hash table.</li>
+                    <li><strong>Continue:</strong> Repeat until solution is found (guaranteed by problem statement).</li>
+                </ol>
+
+                <h3>Example Walkthrough</h3>
+                <p>For array = [-1, 6, 5, 0, 17, 6, 12], target = 12:</p>
+                <pre><code>diff_map = {}
+
+i=0, val=-1: diff = 12 - (-1) = 13
+  13 not in diff_map → diff_map[-1] = 0 → diff_map = {-1: 0}
+
+i=1, val=6: diff = 12 - 6 = 6  
+  6 not in diff_map → diff_map[6] = 1 → diff_map = {-1: 0, 6: 1}
+
+i=2, val=5: diff = 12 - 5 = 7
+  7 not in diff_map → diff_map[5] = 2 → diff_map = {-1: 0, 6: 1, 5: 2}
+
+i=3, val=0: diff = 12 - 0 = 12
+  12 not in diff_map → diff_map[0] = 3 → diff_map = {-1: 0, 6: 1, 5: 2, 0: 3}
+
+i=4, val=17: diff = 12 - 17 = -5
+  -5 not in diff_map → diff_map[17] = 4 → diff_map = {-1: 0, 6: 1, 5: 2, 0: 3, 17: 4}
+
+i=5, val=6: diff = 12 - 6 = 6
+  6 IS in diff_map! → return [5, diff_map[6]] = [5, 1]
+
+Answer: [5, 1] (indices where array[5] + array[1] = 6 + 6 = 12)</code></pre>
+            </section>
+
+            <section class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <table class="complexity-table">
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th>Time Complexity</th>
+                            <th>Space Complexity</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Brute Force</td>
+                            <td>O(n²)</td>
+                            <td>O(1)</td>
+                            <td>Check all pairs, nested loops</td>
+                        </tr>
+                        <tr>
+                            <td>Hash Table</td>
+                            <td>O(n)</td>
+                            <td>O(n)</td>
+                            <td>Single pass, hash table lookup</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Why is the hash table approach better than brute force?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        The hash table approach reduces time complexity from O(n²) to O(n) by eliminating the need for nested loops. Instead of checking every pair, we use constant-time hash table lookups to find complements.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What if there are duplicate numbers in the array?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        The hash table approach handles duplicates correctly because we check for the complement before storing the current number. This ensures we don't use the same element twice.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can we use a sorted array approach?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, if we sort the array first, we can use two pointers (one at start, one at end) to find the sum. However, this would lose the original indices and take O(n log n) time due to sorting.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What happens if no solution exists?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        According to the problem statement, exactly one solution is guaranteed to exist. However, our implementations return empty arrays/vectors as a defensive programming practice.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is the hash table approach always optimal?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        For the general Two Sum problem, yes. The O(n) time and O(n) space complexity is optimal. However, if the array is already sorted, a two-pointer approach with O(1) space might be preferred.
+                    </div>
+                </div>
+            </section>
+
+            <section class="related-problems">
+                <h3>Related Problems</h3>
+                <ul>
+                    <li><a href="../problems/maximum-subarray.html">Maximum Subarray Sum</a> - Another classic array problem</li>
+                    <li><a href="../problems/valid-anagram.html">Valid Anagram</a> - Uses similar hash table techniques</li>
+                    <li><a href="../problems/kadanes-algorithm.html">Kadane's Algorithm</a> - Optimal subarray problem</li>
+                    <li>Three Sum (Coming Soon) - Extension of Two Sum</li>
+                    <li>Two Sum II - Sorted Array (Coming Soon) - Variation with sorted input</li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

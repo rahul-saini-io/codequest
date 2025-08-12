@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valid Anagram - Character Frequency Analysis | DSA Problem Bank</title>
+    <meta name="description" content="Master Valid Anagram with character frequency counting. Learn hash table techniques, sorting approaches, and optimization strategies with code in 5 languages.">
+    <meta name="keywords" content="Valid Anagram, anagram check, character frequency, hash table, string algorithms, anagram problems, coding interview strings">
+    <meta property="og:title" content="Valid Anagram - Character Frequency Analysis">
+    <meta property="og:description" content="Complete Valid Anagram solution with multiple approaches">
+    <meta property="og:type" content="article">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../categories/strings.html">Strings</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Home</a> > <a href="../categories/strings.html">Strings</a> > <span>Valid Anagram</span>
+        </div>
+    </div>
+
+    <main class="problem-content">
+        <article>
+            <header>
+                <h1>Valid Anagram - Character Frequency Analysis</h1>
+            </header>
+
+            <section class="problem-statement">
+                <h2>Problem Statement</h2>
+                <p>Given two strings <code>s</code> and <code>t</code>, return <code>true</code> if <code>t</code> is an anagram of <code>s</code>, and <code>false</code> otherwise.</p>
+                <p>An <strong>anagram</strong> is a word or phrase formed by rearranging the letters of a different word or phrase, typically using all the original letters exactly once.</p>
+                
+                <h3>Examples</h3>
+                <pre><code>Input: s = "anagram", t = "nagaram"
+Output: true
+
+Input: s = "rat", t = "car"
+Output: false</code></pre>
+                
+                <h3>Constraints</h3>
+                <ul>
+                    <li>1 ≤ s.length, t.length ≤ 5 * 10⁴</li>
+                    <li>s and t consist of lowercase English letters.</li>
+                </ul>
+            </section>
+
+            <section class="approach">
+                <h2>Approach 1: Sorting (Good)</h2>
+                <p>Sort both strings and compare if they are equal. If they are anagrams, their sorted versions will be identical.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('sort-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('sort-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('sort-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('sort-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('sort-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="sort-cpp">
+                        <pre><code>bool isAnagram(string s, string t) {
+    // If lengths are different, they can't be anagrams
+    if (s.length() != t.length()) {
+        return false;
+    }
+    
+    // Sort both strings
+    sort(s.begin(), s.end());
+    sort(t.begin(), t.end());
+    
+    // Compare sorted strings
+    return s == t;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="sort-java">
+                        <pre><code>public boolean isAnagram(String s, String t) {
+    // If lengths are different, they can't be anagrams
+    if (s.length() != t.length()) {
+        return false;
+    }
+    
+    // Convert to char arrays and sort
+    char[] sArray = s.toCharArray();
+    char[] tArray = t.toCharArray();
+    
+    Arrays.sort(sArray);
+    Arrays.sort(tArray);
+    
+    // Compare sorted arrays
+    return Arrays.equals(sArray, tArray);
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="sort-python">
+                        <pre><code>def is_anagram(s, t):
+    # If lengths are different, they can't be anagrams
+    if len(s) != len(t):
+        return False
+    
+    # Sort both strings and compare
+    return sorted(s) == sorted(t)</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="sort-golang">
+                        <pre><code>import (
+    "sort"
+    "strings"
+)
+
+func isAnagram(s string, t string) bool {
+    // If lengths are different, they can't be anagrams
+    if len(s) != len(t) {
+        return false
+    }
+    
+    // Convert strings to slices and sort
+    sRunes := strings.Split(s, "")
+    tRunes := strings.Split(t, "")
+    
+    sort.Strings(sRunes)
+    sort.Strings(tRunes)
+    
+    // Compare sorted slices
+    for i := range sRunes {
+        if sRunes[i] != tRunes[i] {
+            return false
+        }
+    }
+    
+    return true
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="sort-javascript">
+                        <pre><code>function isAnagram(s, t) {
+    // If lengths are different, they can't be anagrams
+    if (s.length !== t.length) {
+        return false;
+    }
+    
+    // Sort both strings and compare
+    const sortedS = s.split('').sort().join('');
+    const sortedT = t.split('').sort().join('');
+    
+    return sortedS === sortedT;
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="approach">
+                <h2>Approach 2: Character Frequency Count (Better)</h2>
+                <p>Count the frequency of each character in both strings and compare the frequency maps.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('freq-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('freq-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('freq-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('freq-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('freq-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="freq-cpp">
+                        <pre><code>bool isAnagram(string s, string t) {
+    // If lengths are different, they can't be anagrams
+    if (s.length() != t.length()) {
+        return false;
+    }
+    
+    unordered_map&lt;char, int&gt; charCount;
+    
+    // Count characters in both strings
+    for (int i = 0; i &lt; s.length(); i++) {
+        charCount[s[i]]++;  // Increment count for s
+        charCount[t[i]]--;  // Decrement count for t
+    }
+    
+    // Check if all counts are zero
+    for (auto&amp; pair : charCount) {
+        if (pair.second != 0) {
+            return false;
+        }
+    }
+    
+    return true;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="freq-java">
+                        <pre><code>public boolean isAnagram(String s, String t) {
+    // If lengths are different, they can't be anagrams
+    if (s.length() != t.length()) {
+        return false;
+    }
+    
+    Map&lt;Character, Integer&gt; charCount = new HashMap&lt;&gt;();
+    
+    // Count characters in both strings
+    for (int i = 0; i &lt; s.length(); i++) {
+        char sChar = s.charAt(i);
+        char tChar = t.charAt(i);
+        
+        // Increment count for s, decrement for t
+        charCount.put(sChar, charCount.getOrDefault(sChar, 0) + 1);
+        charCount.put(tChar, charCount.getOrDefault(tChar, 0) - 1);
+    }
+    
+    // Check if all counts are zero
+    for (int count : charCount.values()) {
+        if (count != 0) {
+            return false;
+        }
+    }
+    
+    return true;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="freq-python">
+                        <pre><code>def is_anagram(s, t):
+    # If lengths are different, they can't be anagrams
+    if len(s) != len(t):
+        return False
+    
+    char_count = {}
+    
+    # Count characters in both strings
+    for i in range(len(s)):
+        # Increment count for s[i]
+        char_count[s[i]] = char_count.get(s[i], 0) + 1
+        # Decrement count for t[i]
+        char_count[t[i]] = char_count.get(t[i], 0) - 1
+    
+    # Check if all counts are zero
+    return all(count == 0 for count in char_count.values())</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="freq-golang">
+                        <pre><code>func isAnagram(s string, t string) bool {
+    // If lengths are different, they can't be anagrams
+    if len(s) != len(t) {
+        return false
+    }
+    
+    charCount := make(map[rune]int)
+    
+    // Convert strings to runes for proper Unicode handling
+    sRunes := []rune(s)
+    tRunes := []rune(t)
+    
+    // Count characters in both strings
+    for i := 0; i &lt; len(sRunes); i++ {
+        charCount[sRunes[i]]++  // Increment count for s
+        charCount[tRunes[i]]--  // Decrement count for t
+    }
+    
+    // Check if all counts are zero
+    for _, count := range charCount {
+        if count != 0 {
+            return false
+        }
+    }
+    
+    return true
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="freq-javascript">
+                        <pre><code>function isAnagram(s, t) {
+    // If lengths are different, they can't be anagrams
+    if (s.length !== t.length) {
+        return false;
+    }
+    
+    const charCount = {};
+    
+    // Count characters in both strings
+    for (let i = 0; i &lt; s.length; i++) {
+        // Increment count for s[i]
+        charCount[s[i]] = (charCount[s[i]] || 0) + 1;
+        // Decrement count for t[i]
+        charCount[t[i]] = (charCount[t[i]] || 0) - 1;
+    }
+    
+    // Check if all counts are zero
+    return Object.values(charCount).every(count =&gt; count === 0);
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="approach">
+                <h2>Approach 3: Array-Based Frequency Count (Best)</h2>
+                <p>Since we know the strings contain only lowercase English letters, use an array of size 26 for frequency counting instead of a hash map.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('array-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('array-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('array-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('array-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('array-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="array-cpp">
+                        <pre><code>bool isAnagram(string s, string t) {
+    // If lengths are different, they can't be anagrams
+    if (s.length() != t.length()) {
+        return false;
+    }
+    
+    // Array to count frequency of each letter (a-z)
+    vector&lt;int&gt; count(26, 0);
+    
+    // Count characters in both strings
+    for (int i = 0; i &lt; s.length(); i++) {
+        count[s[i] - 'a']++;  // Increment for s
+        count[t[i] - 'a']--;  // Decrement for t
+    }
+    
+    // Check if all counts are zero
+    for (int c : count) {
+        if (c != 0) {
+            return false;
+        }
+    }
+    
+    return true;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="array-java">
+                        <pre><code>public boolean isAnagram(String s, String t) {
+    // If lengths are different, they can't be anagrams
+    if (s.length() != t.length()) {
+        return false;
+    }
+    
+    // Array to count frequency of each letter (a-z)
+    int[] count = new int[26];
+    
+    // Count characters in both strings
+    for (int i = 0; i &lt; s.length(); i++) {
+        count[s.charAt(i) - 'a']++;  // Increment for s
+        count[t.charAt(i) - 'a']--;  // Decrement for t
+    }
+    
+    // Check if all counts are zero
+    for (int c : count) {
+        if (c != 0) {
+            return false;
+        }
+    }
+    
+    return true;
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="array-python">
+                        <pre><code>def is_anagram(s, t):
+    # If lengths are different, they can't be anagrams
+    if len(s) != len(t):
+        return False
+    
+    # Array to count frequency of each letter (a-z)
+    count = [0] * 26
+    
+    # Count characters in both strings
+    for i in range(len(s)):
+        count[ord(s[i]) - ord('a')] += 1  # Increment for s
+        count[ord(t[i]) - ord('a')] -= 1  # Decrement for t
+    
+    # Check if all counts are zero
+    return all(c == 0 for c in count)</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="array-golang">
+                        <pre><code>func isAnagram(s string, t string) bool {
+    // If lengths are different, they can't be anagrams
+    if len(s) != len(t) {
+        return false
+    }
+    
+    // Array to count frequency of each letter (a-z)
+    count := make([]int, 26)
+    
+    // Count characters in both strings
+    for i := 0; i &lt; len(s); i++ {
+        count[s[i]-'a']++  // Increment for s
+        count[t[i]-'a']--  // Decrement for t
+    }
+    
+    // Check if all counts are zero
+    for _, c := range count {
+        if c != 0 {
+            return false
+        }
+    }
+    
+    return true
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="array-javascript">
+                        <pre><code>function isAnagram(s, t) {
+    // If lengths are different, they can't be anagrams
+    if (s.length !== t.length) {
+        return false;
+    }
+    
+    // Array to count frequency of each letter (a-z)
+    const count = new Array(26).fill(0);
+    
+    // Count characters in both strings
+    for (let i = 0; i &lt; s.length; i++) {
+        count[s.charCodeAt(i) - 97]++;  // Increment for s ('a' = 97)
+        count[t.charCodeAt(i) - 97]--;  // Decrement for t
+    }
+    
+    // Check if all counts are zero
+    return count.every(c =&gt; c === 0);
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>Algorithm Explanation</h3>
+                <ol>
+                    <li><strong>Length check:</strong> If strings have different lengths, they can't be anagrams.</li>
+                    <li><strong>Initialize counter:</strong> Create an array of size 26 for lowercase letters a-z.</li>
+                    <li><strong>Count simultaneously:</strong> For each position, increment count for character from first string and decrement for character from second string.</li>
+                    <li><strong>Verify balance:</strong> If strings are anagrams, all counts should be exactly zero.</li>
+                    <li><strong>Key insight:</strong> This approach counts both strings in a single pass, making it very efficient.</li>
+                </ol>
+            </section>
+
+            <section class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <table class="complexity-table">
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th>Time Complexity</th>
+                            <th>Space Complexity</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Sorting</td>
+                            <td>O(n log n)</td>
+                            <td>O(1) to O(n)</td>
+                            <td>Depends on sorting algorithm implementation</td>
+                        </tr>
+                        <tr>
+                            <td>Hash Map Frequency</td>
+                            <td>O(n)</td>
+                            <td>O(1)</td>
+                            <td>At most 26 different characters</td>
+                        </tr>
+                        <tr>
+                            <td>Array Frequency</td>
+                            <td>O(n)</td>
+                            <td>O(1)</td>
+                            <td>Fixed array size of 26, most efficient</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Why is the array approach better than using a hash map?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        The array approach is more efficient because accessing array elements by index is faster than hash map operations. Since we know there are only 26 possible lowercase letters, a fixed-size array is perfect. It also has better cache locality.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do we handle uppercase letters or special characters?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        For uppercase letters, you can convert to lowercase first or expand the array to size 52 (26 + 26). For special characters or Unicode, you'd need to use a hash map instead of a fixed array since the character set is unbounded.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What if we need to check anagrams with spaces or punctuation?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        You would first preprocess the strings to remove or ignore non-letter characters, similar to the Valid Palindrome problem. Then apply the same frequency counting approach on the cleaned strings.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can we optimize further if we can exit early?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! If you're counting characters one by one and the difference becomes too large, you can potentially exit early. However, for this specific problem with equal-length strings, the single-pass counting approach is already optimal.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What about checking if multiple strings are all anagrams of each other?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        You can extend this approach by using one string as the reference and checking each other string against it. Alternatively, compute frequency counts for all strings and compare them. The array/hash map approach scales well for this use case.
+                    </div>
+                </div>
+            </section>
+
+            <section class="related-problems">
+                <h3>Related Problems</h3>
+                <ul>
+                    <li><a href="../problems/valid-palindrome.html">Valid Palindrome</a> - Another string validation problem</li>
+                    <li><a href="../problems/two-sum.html">Two Sum</a> - Uses similar hash table techniques</li>
+                    <li>Group Anagrams (Coming Soon) - Grouping multiple anagrams</li>
+                    <li>Find All Anagrams in String (Coming Soon) - Sliding window approach</li>
+                    <li>Minimum Window Substring (Coming Soon) - Advanced string matching</li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

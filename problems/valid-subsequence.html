@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valid Subsequence Algorithm - Two Pointer Array Validation Technique | Interview</title>
+    <meta name="description" content="Master Valid Subsequence algorithm with two pointer technique in O(n) time, O(1) space. Learn subsequence validation for coding interviews with examples in C++, Java, Python, Go, JavaScript.">
+    <meta name="keywords" content="valid subsequence, check valid subsequence algorithm, determine subsequence array, two pointer subsequence validation, array subsequence problem solution, subsequence check coding interview, linear time subsequence, array traversal algorithm, sequence validation technique, subsequence vs substring">
+    <meta property="og:title" content="Valid Subsequence - Two Pointer Technique">
+    <meta property="og:description" content="Complete Valid Subsequence solution with two pointer approach">
+    <meta property="og:type" content="article">
+    <meta name="author" content="DSA Problem Bank">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://codequest.space/problems/valid-subsequence.html">
+    <meta property="og:url" content="https://codequest.space/problems/valid-subsequence.html">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../categories/arrays.html">Arrays</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Home</a> > <a href="../categories/arrays.html">Arrays</a> > <span>Valid Subsequence</span>
+        </div>
+    </div>
+
+    <main class="problem-content">
+        <article>
+            <header>
+                <h1>Valid Subsequence</h1>
+            </header>
+
+            <section class="problem-statement">
+                <h2>Problem Statement</h2>
+                <p>Given two non-empty arrays of integers, write a function that determines whether the second array is a valid subsequence of the first one.</p>
+                <p>A subsequence of an array is a set of numbers that aren't necessarily adjacent in the array but that are in the same order as they appear in the array.</p>
+                <p>For instance, the numbers <code>[1, 3, 4]</code> form a valid subsequence of the array <code>[1, 2, 3, 4]</code>, and so do the numbers <code>[2, 4]</code>. Note that a single number in an array and the array itself are both valid subsequences of the array.</p>
+                
+                <h3>Example</h3>
+                <pre><code>Input: array = [5, 1, 22, 25, 6, -1, 8, 10], sequence = [1, 6, -1, 10]
+Output: true
+
+Input: array = [5, 1, 22, 25, 6, -1, 8, 10], sequence = [5, 1, 22, 22]
+Output: false</code></pre>
+            </section>
+
+            <section class="approach">
+                <h2>Approach: Two Pointers (Optimal)</h2>
+                <p>Use two pointers: one for the main array and one for the sequence. Traverse the main array and advance the sequence pointer when we find matching elements.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('subseq-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('subseq-java')">Java</button>
+                        <button class="tab-button" onclick="showCode('subseq-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('subseq-golang')">Go</button>
+                        <button class="tab-button" onclick="showCode('subseq-javascript')">JavaScript</button>
+                    </div>
+                    
+                    <div class="code-block active" id="subseq-cpp">
+                        <pre><code>bool isValidSubsequence(vector&lt;int&gt; array, vector&lt;int&gt; sequence) {
+    int seqIdx = 0;
+    
+    for (int value : array) {
+        if (seqIdx == sequence.size()) {
+            // Already found all elements in sequence
+            break;
+        }
+        if (sequence[seqIdx] == value) {
+            seqIdx++;
+        }
+    }
+    
+    // Valid subsequence if we found all elements
+    return seqIdx == sequence.size();
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="subseq-java">
+                        <pre><code>public static boolean isValidSubsequence(List&lt;Integer&gt; array, List&lt;Integer&gt; sequence) {
+    int seqIdx = 0;
+    
+    for (int value : array) {
+        if (seqIdx == sequence.size()) {
+            // Already found all elements in sequence
+            break;
+        }
+        if (sequence.get(seqIdx).equals(value)) {
+            seqIdx++;
+        }
+    }
+    
+    // Valid subsequence if we found all elements
+    return seqIdx == sequence.size();
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="subseq-python">
+                        <pre><code>def is_valid_subsequence(array, sequence):
+    seq_idx = 0
+    
+    for value in array:
+        if seq_idx == len(sequence):
+            # Already found all elements in sequence
+            break
+        if sequence[seq_idx] == value:
+            seq_idx += 1
+    
+    # Valid subsequence if we found all elements
+    return seq_idx == len(sequence)</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="subseq-golang">
+                        <pre><code>func isValidSubsequence(array []int, sequence []int) bool {
+    seqIdx := 0
+    
+    for _, value := range array {
+        if seqIdx == len(sequence) {
+            // Already found all elements in sequence
+            break
+        }
+        if sequence[seqIdx] == value {
+            seqIdx++
+        }
+    }
+    
+    // Valid subsequence if we found all elements
+    return seqIdx == len(sequence)
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="subseq-javascript">
+                        <pre><code>function isValidSubsequence(array, sequence) {
+    let seqIdx = 0;
+    
+    for (const value of array) {
+        if (seqIdx === sequence.length) {
+            // Already found all elements in sequence
+            break;
+        }
+        if (sequence[seqIdx] === value) {
+            seqIdx++;
+        }
+    }
+    
+    // Valid subsequence if we found all elements
+    return seqIdx === sequence.length;
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>Algorithm Explanation</h3>
+                <ol>
+                    <li><strong>Initialize pointer:</strong> Start with sequence index at 0.</li>
+                    <li><strong>Traverse main array:</strong> Go through each element in the main array.</li>
+                    <li><strong>Match elements:</strong> When current array element matches current sequence element, advance sequence pointer.</li>
+                    <li><strong>Early termination:</strong> If we've found all sequence elements, we can stop early.</li>
+                    <li><strong>Validation:</strong> Return true if sequence pointer reached the end (found all elements).</li>
+                </ol>
+
+                <h3>Why This Works</h3>
+                <p>Since we maintain the order by only advancing the sequence pointer when we find matches, and we traverse the main array from left to right, we ensure that any valid subsequence will be detected. The key insight is that we don't need to backtrack - once we find a match, we can safely move to the next element in the sequence.</p>
+
+                <h3>Example Walkthrough</h3>
+                <p>For array = [1, 2, 3, 4, 5, 10], sequence = [2, 3, 5]:</p>
+                <pre><code>seq_idx = 0, sequence = [2, 3, 5]
+
+array[0] = 1: sequence[0] = 2
+  1 != 2 → continue, seq_idx stays 0
+
+array[1] = 2: sequence[0] = 2  
+  2 == 2 ✓ → seq_idx++ → seq_idx = 1
+
+array[2] = 3: sequence[1] = 3
+  3 == 3 ✓ → seq_idx++ → seq_idx = 2
+
+array[3] = 4: sequence[2] = 5
+  4 != 5 → continue, seq_idx stays 2
+
+array[4] = 5: sequence[2] = 5
+  5 == 5 ✓ → seq_idx++ → seq_idx = 3
+
+seq_idx (3) == len(sequence) (3) → return True
+
+Answer: True (found all elements [2, 3, 5] in order)</code></pre>
+            </section>
+
+            <section class="approach">
+                <h2>Alternative: Two Explicit Pointers</h2>
+                <p>We can also use two explicit pointers for both arrays, which makes the algorithm more explicit.</p>
+                
+                <div class="code-languages">
+                    <div class="language-tabs">
+                        <button class="tab-button active" onclick="showCode('two-ptr-python')">Python</button>
+                        <button class="tab-button" onclick="showCode('two-ptr-cpp')">C++</button>
+                        <button class="tab-button" onclick="showCode('two-ptr-java')">Java</button>
+                    </div>
+                    
+                    <div class="code-block active" id="two-ptr-python">
+                        <pre><code>def is_valid_subsequence(array, sequence):
+    arr_idx = 0
+    seq_idx = 0
+    
+    while arr_idx &lt; len(array) and seq_idx &lt; len(sequence):
+        if array[arr_idx] == sequence[seq_idx]:
+            seq_idx += 1
+        arr_idx += 1
+    
+    return seq_idx == len(sequence)</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="two-ptr-cpp">
+                        <pre><code>bool isValidSubsequence(vector&lt;int&gt; array, vector&lt;int&gt; sequence) {
+    int arrIdx = 0, seqIdx = 0;
+    
+    while (arrIdx &lt; array.size() && seqIdx &lt; sequence.size()) {
+        if (array[arrIdx] == sequence[seqIdx]) {
+            seqIdx++;
+        }
+        arrIdx++;
+    }
+    
+    return seqIdx == sequence.size();
+}</code></pre>
+                    </div>
+                    
+                    <div class="code-block" id="two-ptr-java">
+                        <pre><code>public static boolean isValidSubsequence(List&lt;Integer&gt; array, List&lt;Integer&gt; sequence) {
+    int arrIdx = 0, seqIdx = 0;
+    
+    while (arrIdx &lt; array.size() && seqIdx &lt; sequence.size()) {
+        if (array.get(arrIdx).equals(sequence.get(seqIdx))) {
+            seqIdx++;
+        }
+        arrIdx++;
+    }
+    
+    return seqIdx == sequence.size();
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <table class="complexity-table">
+                    <thead>
+                        <tr>
+                            <th>Approach</th>
+                            <th>Time Complexity</th>
+                            <th>Space Complexity</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Two Pointers</td>
+                            <td>O(n)</td>
+                            <td>O(1)</td>
+                            <td>Single pass through main array, constant space</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><strong>Note:</strong> n is the length of the main array. In the worst case, we traverse the entire main array once.</p>
+            </section>
+
+            <section class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What's the difference between subsequence and substring?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        A subsequence maintains the relative order of elements but doesn't require them to be contiguous. A substring requires elements to be adjacent. For example, [1, 3, 5] is a subsequence of [1, 2, 3, 4, 5] but not a substring.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can the sequence be longer than the main array?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        If the sequence is longer than the main array, it's impossible for it to be a valid subsequence. Our algorithm handles this correctly by checking if we've found all sequence elements.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What if there are duplicate elements?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        The algorithm works correctly with duplicates. It will match the first occurrence of each element in the sequence with the first available occurrence in the main array, maintaining the required order.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Why don't we need backtracking?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Since we're looking for a subsequence (maintaining order), once we match an element, we never need to go back. We're guaranteed that if a valid subsequence exists, our greedy approach will find it by matching elements as early as possible.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can we use this approach for string subsequences?</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! The same two-pointer technique works for checking if one string is a subsequence of another. Just replace array elements with string characters in the comparison.
+                    </div>
+                </div>
+            </section>
+
+            <section class="related-problems">
+                <h3>Related Problems</h3>
+                <ul>
+                    <li><a href="../problems/two-sum-sorted.html">Two Sum II - Sorted Array</a> - Another two-pointer problem</li>
+                    <li><a href="../problems/squares-of-sorted-array.html">Squares of Sorted Array</a> - Two-pointer technique</li>
+                    <li>Is Subsequence (Coming Soon) - String version of this problem</li>
+                    <li>Longest Common Subsequence (Coming Soon) - Finding longest common subsequence</li>
+                    <li>Number of Matching Subsequences (Coming Soon) - Count matching subsequences</li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

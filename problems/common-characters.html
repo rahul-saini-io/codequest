@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Common Characters Algorithm - Find Shared Characters Across Strings | Coding Interview</title>
+    <meta name="description" content="Master Common Characters algorithm using hash table frequency analysis. Learn to find characters present in all strings, set operations, and multi-string character analysis. Complete coding interview preparation with examples in C++, Java, Python, Go, JavaScript.">
+    <meta name="keywords" content="common characters, shared characters algorithm, hash table frequency analysis, multi string analysis, character intersection, find common elements strings, string set operations, character frequency multiple strings, coding interview string problems, common elements algorithm">
+    <meta property="og:title" content="Common Characters Algorithm - Find Shared Characters Across Strings">
+    <meta property="og:description" content="Master Common Characters algorithm with optimal hash table solution. Complete coding interview guide with multi-string analysis examples in 5 programming languages.">
+    <meta property="og:type" content="article">
+    <meta name="author" content="DSA Problem Bank">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://codequest.space/problems/common-characters.html">
+    <meta property="og:url" content="https://codequest.space/problems/common-characters.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Common Characters Algorithm - Multi-String Analysis">
+    <meta name="twitter:description" content="Learn Common Characters algorithm with optimal frequency analysis solution. Complete with shared character examples and complexity analysis.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Common Characters Algorithm - Find Shared Characters Across Strings",
+        "description": "Master Common Characters algorithm using hash table frequency analysis for finding characters present in all strings with multi-string analysis techniques.",
+        "author": {
+            "@type": "Organization",
+            "name": "DSA Problem Bank"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "DSA Problem Bank"
+        },
+        "datePublished": "2024-08-11",
+        "dateModified": "2024-08-11",
+        "programmingLanguage": ["C++", "Java", "Python", "Go", "JavaScript"],
+        "articleSection": "String Algorithms",
+        "difficulty": "Easy",
+        "timeComplexity": "O(m*n)",
+        "spaceComplexity": "O(c)"
+    }
+    </script>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo"><a href="../index.html">DSA Problem Bank</a></h1>
+                <div class="nav-links">
+                    <a href="../index.html#categories">Categories</a>
+                    <a href="../categories/strings.html">Strings</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="problem-header">
+                <div class="breadcrumb">
+                    <a href="../index.html">Home</a> > 
+                    <a href="../categories/strings.html">Strings</a> > 
+                    <span>Common Characters</span>
+                </div>
+                <h1>Common Characters Algorithm</h1>
+                <div class="problem-meta">
+                    <span class="difficulty easy">Easy</span>
+                    <span class="category">Multi-String Analysis</span>
+                    <span class="technique">Hash Table</span>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Problem Statement</h2>
+                <p>Write a function that takes in an array of strings and returns an array of characters that are common to all strings in the input array.</p>
+                <p>Note that the strings can contain duplicate characters. You should account for the frequency of characters that appear in each string. For example, if a character appears twice in every string, it should appear twice in the output array.</p>
+                <p>You can return the common characters in any order.</p>
+
+                <div class="example">
+                    <h3>Examples</h3>
+                    <div class="example-item">
+                        <strong>Input:</strong> ["abc", "bcd", "cbaccd"]<br>
+                        <strong>Output:</strong> ["b", "c"]<br>
+                        <strong>Explanation:</strong> 'b' and 'c' are present in all strings exactly once each
+                    </div>
+                    <div class="example-item">
+                        <strong>Input:</strong> ["aa", "aaa", "aaaa"]<br>
+                        <strong>Output:</strong> ["a", "a"]<br>
+                        <strong>Explanation:</strong> 'a' appears at least twice in all strings, so return two 'a's
+                    </div>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Example Walkthrough</h2>
+                <div class="walkthrough">
+                    <h3>Input: ["abc", "bcd", "cbaccd"]</h3>
+                    
+                    <div class="step">
+                        <h4>Step 1: Process each string and count unique characters</h4>
+                        <p><strong>String 1: "abc"</strong></p>
+                        <p>Unique characters: {'a': 1, 'b': 1, 'c': 1}</p>
+                        <p>Update frequency map: {'a': 1, 'b': 1, 'c': 1}</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 2: Process second string</h4>
+                        <p><strong>String 2: "bcd"</strong></p>
+                        <p>Unique characters: {'b': 1, 'c': 1, 'd': 1}</p>
+                        <p>Update frequency map:</p>
+                        <ul>
+                            <li>'a': not in current string, no update</li>
+                            <li>'b': found, increment: 1 → 2</li>
+                            <li>'c': found, increment: 1 → 2</li>
+                            <li>'d': new character, add: {'d': 1}</li>
+                        </ul>
+                        <p>Frequency map: {'a': 1, 'b': 2, 'c': 2, 'd': 1}</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 3: Process third string</h4>
+                        <p><strong>String 3: "cbaccd"</strong></p>
+                        <p>Unique characters: {'c': 1, 'b': 1, 'a': 1, 'd': 1} (using set to avoid duplicates)</p>
+                        <p>Update frequency map:</p>
+                        <ul>
+                            <li>'a': found, increment: 1 → 2</li>
+                            <li>'b': found, increment: 2 → 3</li>
+                            <li>'c': found, increment: 2 → 3</li>
+                            <li>'d': found, increment: 1 → 2</li>
+                        </ul>
+                        <p>Final frequency map: {'a': 2, 'b': 3, 'c': 3, 'd': 2}</p>
+                    </div>
+
+                    <div class="step">
+                        <h4>Step 4: Find common characters</h4>
+                        <p><strong>Total strings (n):</strong> 3</p>
+                        <p><strong>Characters appearing in all strings:</strong></p>
+                        <ul>
+                            <li>'a': appears in 2 strings ≠ 3 (not common)</li>
+                            <li>'b': appears in 3 strings = 3 ✓ (common)</li>
+                            <li>'c': appears in 3 strings = 3 ✓ (common)</li>
+                            <li>'d': appears in 2 strings ≠ 3 (not common)</li>
+                        </ul>
+                        <p><strong>Result:</strong> ["b", "c"]</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Solutions</h2>
+                
+                <div class="approach">
+                    <h3>Approach: Hash Table Frequency Counting</h3>
+                    <p><strong>Intuition:</strong> Count how many strings each character appears in by using sets to get unique characters per string, then increment a global frequency counter. Characters appearing in all strings are common.</p>
+                    
+                    <div class="code-container">
+                        <div class="code-tabs">
+                            <button class="tab-button active" data-lang="python">Python</button>
+                            <button class="tab-button" data-lang="cpp">C++</button>
+                            <button class="tab-button" data-lang="java">Java</button>
+                            <button class="tab-button" data-lang="go">Go</button>
+                            <button class="tab-button" data-lang="javascript">JavaScript</button>
+                        </div>
+
+                        <div id="python" class="code-tab active">
+<pre><code>def common_characters(words_array):
+    """
+    Find characters that are common in all words of the array
+    Time Complexity: O(m*n) where m is number of strings, n is average string length
+    Space Complexity: O(c) where c is number of unique characters
+    """
+    char_count = {}
+    n = len(words_array)
+    result = []
+    
+    # Count in how many strings each character appears
+    for word in words_array:
+        # Use set to get unique characters in current word
+        unique_chars_in_word = set(word)
+        for char in unique_chars_in_word:
+            char_count[char] = char_count.get(char, 0) + 1
+    
+    # Find characters that appear in all strings
+    for char, count in char_count.items():
+        if count == n:
+            result.append(char)
+    
+    return result
+
+# Test cases
+print(common_characters(["abc", "bcd", "cbaccd"]))  # ['b', 'c']
+print(common_characters(["aa", "aaa", "aaaa"]))    # ['a']
+print(common_characters(["hello", "world"]))       # ['l', 'o']
+</code></pre>
+                        </div>
+
+                        <div id="cpp" class="code-tab">
+<pre><code>#include &lt;vector&gt;
+#include &lt;string&gt;
+#include &lt;unordered_map&gt;
+#include &lt;unordered_set&gt;
+#include &lt;iostream&gt;
+using namespace std;
+
+vector&lt;char&gt; commonCharacters(vector&lt;string&gt; words) {
+    unordered_map&lt;char, int&gt; charCount;
+    int n = words.size();
+    vector&lt;char&gt; result;
+    
+    // Count in how many strings each character appears
+    for (const string& word : words) {
+        // Use set to get unique characters in current word
+        unordered_set&lt;char&gt; uniqueChars(word.begin(), word.end());
+        for (char c : uniqueChars) {
+            charCount[c]++;
+        }
+    }
+    
+    // Find characters that appear in all strings
+    for (const auto& pair : charCount) {
+        if (pair.second == n) {
+            result.push_back(pair.first);
+        }
+    }
+    
+    return result;
+}
+
+int main() {
+    vector&lt;string&gt; words1 = {"abc", "bcd", "cbaccd"};
+    vector&lt;char&gt; result1 = commonCharacters(words1);
+    for (char c : result1) {
+        cout &lt;&lt; c &lt;&lt; " ";
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}
+</code></pre>
+                        </div>
+
+                        <div id="java" class="code-tab">
+<pre><code>import java.util.*;
+
+public class CommonCharacters {
+    public static List&lt;Character&gt; commonCharacters(String[] words) {
+        Map&lt;Character, Integer&gt; charCount = new HashMap&lt;&gt;();
+        int n = words.length;
+        List&lt;Character&gt; result = new ArrayList&lt;&gt;();
+        
+        // Count in how many strings each character appears
+        for (String word : words) {
+            // Use set to get unique characters in current word
+            Set&lt;Character&gt; uniqueChars = new HashSet&lt;&gt;();
+            for (char c : word.toCharArray()) {
+                uniqueChars.add(c);
+            }
+            
+            for (char c : uniqueChars) {
+                charCount.put(c, charCount.getOrDefault(c, 0) + 1);
+            }
+        }
+        
+        // Find characters that appear in all strings
+        for (Map.Entry&lt;Character, Integer&gt; entry : charCount.entrySet()) {
+            if (entry.getValue() == n) {
+                result.add(entry.getKey());
+            }
+        }
+        
+        return result;
+    }
+    
+    public static void main(String[] args) {
+        String[] words1 = {"abc", "bcd", "cbaccd"};
+        System.out.println(commonCharacters(words1));  // [b, c]
+    }
+}
+</code></pre>
+                        </div>
+
+                        <div id="go" class="code-tab">
+<pre><code>package main
+
+import "fmt"
+
+func commonCharacters(words []string) []rune {
+    charCount := make(map[rune]int)
+    n := len(words)
+    result := []rune{}
+    
+    // Count in how many strings each character appears
+    for _, word := range words {
+        // Use map to get unique characters in current word
+        uniqueChars := make(map[rune]bool)
+        for _, char := range word {
+            uniqueChars[char] = true
+        }
+        
+        for char := range uniqueChars {
+            charCount[char]++
+        }
+    }
+    
+    // Find characters that appear in all strings
+    for char, count := range charCount {
+        if count == n {
+            result = append(result, char)
+        }
+    }
+    
+    return result
+}
+
+func main() {
+    words1 := []string{"abc", "bcd", "cbaccd"}
+    fmt.Println(commonCharacters(words1))  // [b c]
+}
+</code></pre>
+                        </div>
+
+                        <div id="javascript" class="code-tab">
+<pre><code>function commonCharacters(words) {
+    const charCount = {};
+    const n = words.length;
+    const result = [];
+    
+    // Count in how many strings each character appears
+    for (const word of words) {
+        // Use Set to get unique characters in current word
+        const uniqueChars = new Set(word);
+        for (const char of uniqueChars) {
+            charCount[char] = (charCount[char] || 0) + 1;
+        }
+    }
+    
+    // Find characters that appear in all strings
+    for (const [char, count] of Object.entries(charCount)) {
+        if (count === n) {
+            result.push(char);
+        }
+    }
+    
+    return result;
+}
+
+// Test cases
+console.log(commonCharacters(["abc", "bcd", "cbaccd"])); // ['b', 'c']
+console.log(commonCharacters(["aa", "aaa", "aaaa"]));    // ['a']
+</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="complexity-analysis">
+                <h2>Complexity Analysis</h2>
+                <div class="complexity-item">
+                    <h3>Time Complexity: O(m × n)</h3>
+                    <p>Where m is the number of strings and n is the average length of each string. We iterate through all characters in all strings once.</p>
+                </div>
+                <div class="complexity-item">
+                    <h3>Space Complexity: O(c)</h3>
+                    <p>Where c is the number of unique characters across all strings. In the worst case, this could be O(m × n) if all characters are unique.</p>
+                </div>
+            </div>
+
+            <div class="problem-section">
+                <h2>Key Insights</h2>
+                <ul>
+                    <li><strong>Set Usage:</strong> Use sets to get unique characters per string and avoid double-counting duplicates</li>
+                    <li><strong>Frequency Tracking:</strong> Count how many strings each character appears in, not total occurrences</li>
+                    <li><strong>Common Condition:</strong> A character is common if it appears in exactly n strings (all strings)</li>
+                    <li><strong>Duplicate Handling:</strong> Sets automatically handle duplicates within each string</li>
+                </ul>
+            </div>
+
+            <div class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What if we want to consider character frequency?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>To handle frequency, track the minimum count of each character across all strings. Return that character the minimum number of times it appears in any string.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How to handle empty strings in the input?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>If any string is empty, no characters can be common to all strings, so return an empty result. Add a check for empty strings at the beginning.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can we optimize for very large character sets?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>For Unicode or very large character sets, consider using more memory-efficient data structures or early termination if a character isn't found in subsequent strings.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What about case sensitivity?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The algorithm is case-sensitive by default. For case-insensitive comparison, convert all strings to lowercase before processing.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How to modify for finding characters common to at least k strings?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Change the condition from `count == n` to `count >= k` where k is the minimum number of strings the character should appear in.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="related-problems">
+                <h2>Related Problems</h2>
+                <div class="problem-links">
+                    <a href="first-non-repeating-character.html" class="problem-link">
+                        <h3>First Non-Repeating Character</h3>
+                        <p>Character frequency analysis in single strings</p>
+                    </a>
+                    <a href="generate-document.html" class="problem-link">
+                        <h3>Generate Document</h3>
+                        <p>Character availability checking and frequency validation</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 DSA Problem Bank. Built for developers, by developers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
